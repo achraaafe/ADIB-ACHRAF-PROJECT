@@ -1,0 +1,178 @@
+[
+  {
+    "user_id": 2,
+    "request_id": 1,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-15T23:22:09.749Z",
+    "id": 1,
+    "created_at": "2026-05-15T23:02:09.751Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 3,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T01:04:50.754Z",
+    "id": 2,
+    "created_at": "2026-05-15T23:04:50.756Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 5,
+    "website_url": "https://youtube.com",
+    "expires_at": "2026-05-15T23:35:01.437Z",
+    "id": 3,
+    "created_at": "2026-05-15T23:15:01.438Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 6,
+    "website_url": "https://chatgpt.com/",
+    "expires_at": "2026-05-16T00:17:30.808Z",
+    "id": 4,
+    "created_at": "2026-05-15T23:57:30.810Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 7,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T00:29:31.395Z",
+    "id": 5,
+    "created_at": "2026-05-16T00:09:31.399Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 9,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T00:55:13.365Z",
+    "id": 6,
+    "created_at": "2026-05-16T00:25:13.368Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 8,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T00:45:15.397Z",
+    "id": 7,
+    "created_at": "2026-05-16T00:25:15.398Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 13,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T01:01:18.374Z",
+    "id": 8,
+    "created_at": "2026-05-16T00:41:18.378Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 14,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T02:42:47.861Z",
+    "id": 9,
+    "created_at": "2026-05-16T00:42:47.864Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 17,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T01:22:23.958Z",
+    "id": 10,
+    "created_at": "2026-05-16T01:02:23.961Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 18,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T02:08:19.428Z",
+    "id": 11,
+    "created_at": "2026-05-16T01:08:19.429Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 20,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T14:11:36.293Z",
+    "id": 12,
+    "created_at": "2026-05-16T13:51:36.296Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 19,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T14:11:37.051Z",
+    "id": 13,
+    "created_at": "2026-05-16T13:51:37.052Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 21,
+    "website_url": "https://chatgpt.com/",
+    "expires_at": "2026-05-16T14:13:27.082Z",
+    "id": 14,
+    "created_at": "2026-05-16T13:53:27.085Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 30,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T15:12:30.815Z",
+    "id": 15,
+    "created_at": "2026-05-16T14:52:30.817Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 32,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T18:30:14.071Z",
+    "id": 16,
+    "created_at": "2026-05-16T18:10:14.075Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 33,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T18:48:46.192Z",
+    "id": 17,
+    "created_at": "2026-05-16T18:28:46.195Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 34,
+    "website_url": "https://www.youtube.com/",
+    "expires_at": "2026-05-16T22:02:37.330Z",
+    "id": 18,
+    "created_at": "2026-05-16T21:32:37.333Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 35,
+    "website_url": "https://ezmod.vip/",
+    "expires_at": "2026-05-17T17:24:22.122Z",
+    "id": 19,
+    "created_at": "2026-05-17T17:04:22.130Z"
+  },
+  {
+    "user_id": 1,
+    "request_id": 36,
+    "website_url": "https://chatgpt.com/",
+    "expires_at": "2026-05-17T18:14:13.398Z",
+    "id": 20,
+    "created_at": "2026-05-17T17:54:13.401Z"
+  },
+  {
+    "user_id": 1,
+    "request_id": 37,
+    "website_url": "https://chatgpt.com/",
+    "expires_at": "2026-05-17T18:39:44.396Z",
+    "id": 21,
+    "created_at": "2026-05-17T18:19:44.400Z"
+  },
+  {
+    "user_id": 2,
+    "request_id": 38,
+    "website_url": "https://chatgpt.com/",
+    "expires_at": "2026-05-17T18:40:22.140Z",
+    "id": 22,
+    "created_at": "2026-05-17T18:20:22.143Z"
+  }
+]
