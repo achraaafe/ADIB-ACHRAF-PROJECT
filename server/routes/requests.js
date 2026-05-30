@@ -49,7 +49,7 @@ router.post('/', authenticateToken, (req, res) => {
     });
 
     const io = req.app.get('io');
-    io.emit('new-request', {
+    io.emit('request-created', {
       requestId: request.id,
       username: req.user.username,
       website_url,
@@ -87,6 +87,53 @@ router.get('/', authenticateToken, (req, res) => {
     res.json(rows);
   } catch (err) {
     return res.status(500).json({ message: 'Error fetching requests' });
+  }
+});
+
+// Get user's requests (alias for /)
+router.get('/my', authenticateToken, (req, res) => {
+  try {
+    const requests = db.requests.filter(r => r.user_id === req.user.id);
+    const rows = requests.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    res.json(rows);
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching requests' });
+  }
+});
+
+// Get pending requests (admin only)
+router.get('/pending', authenticateToken, (req, res) => {
+  if (req.user.role.toLowerCase() !== 'admin') {
+    return res.status(403).json({ message: 'Admin access required' });
+  }
+  
+  try {
+    const requests = db.requests.filter(r => r.status === 'pending');
+    const rows = requests.map(r => ({
+      ...r,
+      username: db.users.find(u => u.id === r.user_id)?.username || 'Unknown'
+    })).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    res.json(rows);
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching pending requests' });
+  }
+});
+
+// Get all requests (admin only, including history)
+router.get('/all', authenticateToken, (req, res) => {
+  if (req.user.role.toLowerCase() !== 'admin') {
+    return res.status(403).json({ message: 'Admin access required' });
+  }
+  
+  try {
+    const requests = db.requests.getAll();
+    const rows = requests.map(r => ({
+      ...r,
+      username: db.users.find(u => u.id === r.user_id)?.username || 'Unknown'
+    })).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    res.json(rows);
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching all requests' });
   }
 });
 
@@ -140,6 +187,19 @@ router.get('/sessions', authenticateToken, (req, res) => {
   } catch (err) {
     console.error('Error fetching sessions:', err);
     return res.status(500).json({ message: 'Error fetching sessions' });
+  }
+});
+
+// Get user's active sessions (alias for /sessions)
+router.get('/sessions/my', authenticateToken, (req, res) => {
+  try {
+    const now = new Date().toISOString();
+    const sessions = db.sessions.filter(s => s.user_id === req.user.id && s.expires_at > now);
+    const rows = sessions.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    res.json(rows);
+  } catch (err) {
+    console.error('Error fetching my sessions:', err);
+    return res.status(500).json({ message: 'Error fetching my sessions' });
   }
 });
 

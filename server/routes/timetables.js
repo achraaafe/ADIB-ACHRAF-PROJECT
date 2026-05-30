@@ -24,7 +24,7 @@ router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
     }
 
     // Check if teacher can modify this class
-    if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -49,9 +49,9 @@ router.get('/', authenticateToken, (req, res) => {
   try {
     let timetables;
 
-    if (req.user.role === 'ADMIN') {
+    if (req.user.role.toLowerCase() === 'admin') {
       timetables = db.timetables.getAll();
-    } else if (req.user.role === 'TEACHER') {
+    } else if (req.user.role.toLowerCase() === 'teacher') {
       // Get timetables for teacher's classes
       const teacherClasses = db.classes.filter(c => c.teacher_id === req.user.id);
       const classIds = teacherClasses.map(c => c.id);
@@ -88,11 +88,11 @@ router.get('/class/:classId', authenticateToken, (req, res) => {
     }
 
     // Check permissions
-    if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
-    if (req.user.role === 'STUDENT') {
+    if (req.user.role.toLowerCase() === 'student') {
       const enrollment = db.enrollments.find(e => e.user_id === req.user.id && e.class_id === classId);
       if (!enrollment) {
         return res.status(403).json({ message: 'Access denied' });
@@ -173,7 +173,7 @@ router.put('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
     }
 
     // Check if teacher can modify this timetable
-    if (req.user.role === 'TEACHER') {
+    if (req.user.role.toLowerCase() === 'teacher') {
       const classData = db.classes.find(c => c.id === timetable.class_id);
       if (classData.teacher_id !== req.user.id) {
         return res.status(403).json({ message: 'Access denied' });
@@ -210,7 +210,7 @@ router.delete('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
     }
 
     // Check if teacher can modify this timetable
-    if (req.user.role === 'TEACHER') {
+    if (req.user.role.toLowerCase() === 'teacher') {
       const classData = db.classes.find(c => c.id === timetable.class_id);
       if (classData.teacher_id !== req.user.id) {
         return res.status(403).json({ message: 'Access denied' });

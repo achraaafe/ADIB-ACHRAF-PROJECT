@@ -24,7 +24,7 @@ const authenticateToken = (req, res, next) => {
 
 // Check if user is admin
 const requireAdmin = (req, res, next) => {
-  if (req.user.role !== 'admin') {
+  if (req.user.role.toLowerCase() !== 'admin') {
     return res.status(403).json({ message: 'Admin access required' });
   }
   next();
@@ -256,6 +256,105 @@ router.get('/activity-logs', authenticateToken, requireAdmin, (req, res) => {
     res.json(rows);
   } catch (err) {
     return res.status(500).json({ message: 'Error fetching activity logs' });
+  }
+});
+
+// Get all users
+router.get('/users', authenticateToken, requireAdmin, (req, res) => {
+  try {
+    const users = db.users.getAll();
+    res.json(users);
+  } catch (err) {
+    return res.status(500).json({ message: 'Error fetching users' });
+  }
+});
+
+// Create new user
+router.post('/users', authenticateToken, requireAdmin, (req, res) => {
+  try {
+    const { username, email, password, role, full_name } = req.body;
+    
+    if (!username || !email || !password || !role) {
+      return res.status(400).json({ message: 'Missing required fields' });
+    }
+    
+    // Check if username or email already exists
+    const existingUser = db.users.find(u => u.username === username || u.email === email);
+    if (existingUser) {
+      return res.status(400).json({ message: 'Username or email already exists' });
+    }
+    
+    const bcrypt = require('bcrypt');
+    const hashedPassword = bcrypt.hashSync(password, 10);
+    
+    const newUser = db.users.insert({
+      username,
+      email,
+      password: hashedPassword,
+      role: role.toUpperCase(),
+      full_name: full_name || '',
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    });
+    
+    res.json({ message: 'User created successfully', user: { id: newUser.id, username, email, role } });
+  } catch (err) {
+    return res.status(500).json({ message: 'Error creating user' });
+  }
+});
+
+// Update user
+router.put('/users/:id', authenticateToken, requireAdmin, (req, res) => {
+  try {
+    const userId = parseInt(req.params.id);
+    const { username, email, role, full_name } = req.body;
+    
+    const user = db.users.find(u => u.id === userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    
+    // Check if username or email already exists for another user
+    const existingUser = db.users.find(u => (u.username === username || u.email === email) && u.id !== userId);
+    if (existingUser) {
+      return res.status(400).json({ message: 'Username or email already exists' });
+    }
+    
+    const updates = {};
+    if (username) updates.username = username;
+    if (email) updates.email = email;
+    if (role) updates.role = role.toUpperCase();
+    if (full_name !== undefined) updates.full_name = full_name;
+    updates.updated_at = new Date().toISOString();
+    
+    db.users.update(userId, updates);
+    
+    res.json({ message: 'User updated successfully' });
+  } catch (err) {
+    return res.status(500).json({ message: 'Error updating user' });
+  }
+});
+
+// Delete user
+router.delete('/users/:id', authenticateToken, requireAdmin, (req, res) => {
+  try {
+    const userId = parseInt(req.params.id);
+    
+    const user = db.users.find(u => u.id === userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    
+    // Prevent deleting the current admin
+    if (req.user.id === userId) {
+      return res.status(400).json({ message: 'Cannot delete your own account' });
+    }
+    
+    db.users.delete(userId);
+    
+    res.json({ message: 'User deleted successfully' });
+  } catch (err) {
+    return res.status(500).json({ message: 'Error deleting user' });
   }
 });
 

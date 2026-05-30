@@ -1,31 +1,29 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import axios from 'axios'
-import io from 'socket.io-client'
-import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import { useNotification } from '../hooks/useNotification'
-import { Lock, List, Link as LinkIcon, User, LogOut, Sun, Moon, Shield, Globe, Clock, CheckCircle, XCircle, AlertCircle, Send, X, ExternalLink } from 'lucide-react'
-import Button from '../components/ui/Button'
-import Card from '../components/ui/Card'
-import Input from '../components/ui/Input'
+import { Lock, List, Link as LinkIcon, User, LogOut, Sun, Moon, Shield, Globe, Clock, CheckCircle, XCircle, AlertCircle, Send, X, ExternalLink, MessageSquare } from 'lucide-react'
+import GlassButton from '../components/GlassButton'
+import GlassCard from '../components/GlassCard'
+import GlassInput from '../components/GlassInput'
 import Badge from '../components/ui/Badge'
 import Modal from '../components/ui/Modal'
 import AnimatedBackground from '../components/animations/AnimatedBackground'
-
-const socket = io('http://localhost:5000')
+import { useAuthStore } from '../store/auth.store'
+import { useMyRequests, useMyActiveSessions, useCreateRequest } from '../hooks/useRequests'
+import { websocketService } from '../services/websocket.service'
+import { TableSkeleton, ListSkeleton } from '../components/ui/LoadingSkeleton'
 
 function UserDashboard() {
-  const { user, logout } = useAuth()
+  const user = useAuthStore((state) => state.user)
+  const logout = useAuthStore((state) => state.logout)
   const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
   const blockedUrl = location.state?.blockedUrl || ''
   const { notification, showNotification, hideNotification } = useNotification()
   const [activeTab, setActiveTab] = useState('request')
-  const [requests, setRequests] = useState([])
-  const [sessions, setSessions] = useState([])
   const [commentDialog, setCommentDialog] = useState({ open: false, requestId: null, comment: '' })
   const [formData, setFormData] = useState({
     website_url: blockedUrl,
@@ -33,62 +31,78 @@ function UserDashboard() {
     duration: 20
   })
 
+  // Use React Query hooks for data fetching
+  const { data: requests = [], isLoading: requestsLoading, refetch: refetchRequests } = useMyRequests()
+  const { data: sessions = [], isLoading: sessionsLoading, refetch: refetchSessions } = useMyActiveSessions()
+  const createRequest = useCreateRequest()
+
   useEffect(() => {
     if (user) {
-      socket.emit('join-user', user.id)
-      fetchRequests()
-      fetchActiveSessions()
+      websocketService.connect()
+      console.log('🔌 Connecting to WebSocket as user...')
+      websocketService.emitUserJoin(user.id)
     }
 
-    socket.on('request-approved', (data) => {
-      showNotification('success', `Access approved for ${data.website_url}!`)
-      fetchRequests()
-      fetchActiveSessions()
-    })
+    // Listen for request approved events
+    const handleRequestApproved = (data) => {
+      console.log('✅ Request approved event received:', data)
+      showNotification('success', `Access approved for ${data.website_url || 'requested site'}!`)
+      refetchRequests()
+      refetchSessions()
+    }
 
-    socket.on('request-rejected', (data) => {
-      showNotification('error', `Access rejected for ${data.website_url}`)
-      fetchRequests()
-    })
+    // Listen for request rejected events
+    const handleRequestRejected = (data) => {
+      console.log('❌ Request rejected event received:', data)
+      showNotification('error', `Access rejected for ${data.website_url || 'requested site'}`)
+      refetchRequests()
+    }
+
+    // Listen for session expired events
+    const handleSessionExpired = (data) => {
+      console.log('⏰ Session expired event received:', data)
+      showNotification('warning', 'Your session has expired')
+      refetchSessions()
+    }
+
+    // Listen for generic notifications
+    const handleNotification = (data) => {
+      console.log('📢 Generic notification received:', data)
+      showNotification(data.type || 'info', data.message || 'Notification')
+    }
+
+    // Register event listeners
+    websocketService.onRequestApproved(handleRequestApproved)
+    websocketService.onRequestRejected(handleRequestRejected)
+    websocketService.onSessionExpired(handleSessionExpired)
+    websocketService.on('notification', handleNotification)
 
     // Update sessions every second for countdown
     const interval = setInterval(() => {
-      fetchActiveSessions()
+      refetchSessions()
     }, 1000)
 
     return () => {
-      socket.off('request-approved')
-      socket.off('request-rejected')
+      console.log('🧹 Cleaning up WebSocket listeners')
+      websocketService.off('request-approved')
+      websocketService.off('request-rejected')
+      websocketService.off('session-expired')
+      websocketService.off('notification')
       clearInterval(interval)
     }
-  }, [user])
-
-  const fetchRequests = async () => {
-    try {
-      const response = await axios.get('/api/requests')
-      setRequests(response.data)
-    } catch (err) {
-      console.error('Error fetching requests:', err)
-    }
-  }
-
-  const fetchActiveSessions = async () => {
-    try {
-      const response = await axios.get('/api/requests/sessions')
-      setSessions(response.data)
-    } catch (err) {
-      console.error('Error fetching sessions:', err)
-    }
-  }
+  }, [user, refetchRequests, refetchSessions, showNotification])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    console.log('📨 Submitting request:', formData)
     try {
-      await axios.post('/api/requests', formData)
+      await createRequest.mutateAsync(formData)
+      console.log('✅ Request submitted successfully')
       setFormData({ website_url: '', reason: '', duration: 20 })
       showNotification('success', 'Access request submitted!')
-      fetchRequests()
+      refetchRequests()
     } catch (err) {
+      console.error('❌ Request failed:', err)
       showNotification('error', err.response?.data?.message || 'Request failed')
     }
   }
@@ -97,7 +111,7 @@ function UserDashboard() {
     try {
       await axios.post(`/api/requests/${requestId}/comment`, { comment: commentDialog.comment })
       setCommentDialog({ open: false, requestId: null, comment: '' })
-      fetchRequests()
+      refetchRequests()
       showNotification('success', 'Comment added')
     } catch (err) {
       showNotification('error', 'Error adding comment')
@@ -139,62 +153,44 @@ function UserDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-darker">
-      <AnimatedBackground />
-      
+    <div style={{ minHeight: '100vh', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
       {/* Header */}
-      <motion.header
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="glass border-b border-white/10 relative z-10"
-      >
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <motion.h1
-            className="text-2xl font-bold gradient-text"
-            whileHover={{ scale: 1.05 }}
-          >
-            EDUNET
-          </motion.h1>
-          <div className="flex items-center gap-4">
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-gray-300"
-            >
-              Welcome, {user?.username}
-            </motion.span>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={toggleTheme}
-              className="btn-secondary text-sm p-2"
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </motion.button>
-            {user?.role === 'admin' && (
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => navigate('/admin')}
-                className="btn-secondary text-sm"
-                icon={Shield}
-              >
-                Admin Panel
-              </motion.button>
-            )}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={logout}
-              className="btn-secondary text-sm"
-              icon={LogOut}
-            >
-              Logout
-            </motion.button>
+      <nav className="saas-nav">
+        <a href="/dashboard" className="saas-nav-left">
+          <div className="saas-logo-square">
+            <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
           </div>
+          <span className="saas-logo-name">Edu<span style={{ color: '#f97316', fontWeight: 800 }}>Net</span></span>
+        </a>
+        <div className="saas-nav-right">
+          <div className="saas-nav-badge">
+            <div className="saas-dot"></div>
+            Connexion sécurisée
+          </div>
+          <div className="saas-nav-version">v2.0</div>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={logout}
+            style={{
+              padding: '8px 16px',
+              background: '#1d1e22',
+              color: '#9a9894',
+              border: '1px solid #32333a',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontSize: '13px',
+              fontWeight: 500,
+              transition: 'all 0.18s'
+            }}
+          >
+            Déconnexion
+          </motion.button>
         </div>
-      </motion.header>
+      </nav>
 
       {/* Notification */}
       <AnimatePresence>
@@ -203,9 +199,21 @@ function UserDashboard() {
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 100 }}
-            className={`fixed top-20 right-6 z-40 px-6 py-4 rounded-lg pointer-events-none ${
-              notification.type === 'success' ? 'bg-success/20 border border-success/50 text-success' : 'bg-danger/20 border border-danger/50 text-danger'
-            }`}
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              zIndex: 40,
+              padding: '15px 22px',
+              borderRadius: '13px',
+              pointerEvents: 'none',
+              background: notification.type === 'success' ? 'rgba(74,222,128,0.10)' : 'rgba(239,68,68,0.10)',
+              border: notification.type === 'success' ? '1px solid rgba(74,222,128,0.2)' : '1px solid rgba(239,68,68,0.2)',
+              color: notification.type === 'success' ? '#4ade80' : '#ef4444',
+              fontSize: '14px',
+              fontWeight: 500,
+              boxShadow: '0 20px 60px rgba(0,0,0,0.5)'
+            }}
           >
             {notification.message}
           </motion.div>
@@ -213,27 +221,42 @@ function UserDashboard() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="container mx-auto px-6 py-8 relative z-10">
+      <main className="saas-content">
+        <div className="saas-content-inner" style={{ gridTemplateColumns: '1fr', maxWidth: '900px' }}>
         {/* Tabs */}
         <motion.nav
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-wrap gap-2 mb-8"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '32px' }}
         >
           {[
-            { id: 'request', icon: Lock, label: 'Request Access' },
-            { id: 'requests', icon: List, label: 'My Requests' },
-            { id: 'sessions', icon: LinkIcon, label: 'Active Sessions' },
-            { id: 'profile', icon: User, label: 'Profile', action: () => navigate('/profile') },
+            { id: 'request', icon: Lock, label: 'Demander l\'accès' },
+            { id: 'requests', icon: List, label: 'Mes demandes' },
+            { id: 'sessions', icon: LinkIcon, label: 'Sessions actives' },
+            { id: 'chat', icon: MessageSquare, label: 'Chat global', action: () => navigate('/chat/global') },
+            { id: 'profile', icon: User, label: 'Profil', action: () => navigate('/profile') },
           ].map((tab) => (
             <motion.button
               key={tab.id}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => tab.action ? tab.action() : setActiveTab(tab.id)}
-              className={`sidebar-link ${activeTab === tab.id ? 'active' : ''}`}
+              style={{
+                padding: '10px 18px',
+                background: activeTab === tab.id ? 'rgba(249,115,22,0.10)' : '#1d1e22',
+                border: activeTab === tab.id ? '1px solid rgba(249,115,22,0.3)' : '1px solid #32333a',
+                borderRadius: '8px',
+                color: activeTab === tab.id ? '#f97316' : '#9a9894',
+                fontSize: '13px',
+                fontWeight: 500,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                transition: 'all 0.18s'
+              }}
             >
-              <tab.icon className="w-5 h-5" />
+              <tab.icon style={{ width: '16px', height: '16px' }} />
               <span>{tab.label}</span>
             </motion.button>
           ))}
@@ -249,76 +272,85 @@ function UserDashboard() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="max-w-2xl p-8">
-                <motion.h2
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-2xl font-bold mb-6"
-                >
-                  Request Website Access
-                </motion.h2>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 }}
-                  >
-                    <Input
-                      label="Website URL"
-                      icon={Globe}
-                      type="url"
-                      value={formData.website_url}
-                      onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
-                      placeholder="https://example.com"
-                      required
-                    />
-                  </motion.div>
+              <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+                <div className="saas-form-card-head">
+                  <div className="saas-head-icon">
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="saas-head-eyebrow">Demande d'accès</div>
+                    <div className="saas-head-title">Demander l'accès à un site web</div>
+                  </div>
+                </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Reason for Access</label>
-                    <textarea
-                      value={formData.reason}
-                      onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-                      className="input-field"
-                      placeholder="Explain why you need access..."
-                      rows="3"
-                      required
-                    />
-                  </motion.div>
+                <div className="saas-form-body">
+                  <form onSubmit={handleSubmit}>
+                    <div className="saas-fld">
+                      <label>
+                        URL du site web
+                        <span className="saas-required">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        className="saas-input"
+                        value={formData.website_url}
+                        onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+                        placeholder="https://example.com"
+                        required
+                      />
+                    </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Duration</label>
-                    <select
-                      value={formData.duration}
-                      onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
-                      className="input-field"
-                    >
-                      <option value="20">20 minutes</option>
-                      <option value="30">30 minutes</option>
-                      <option value="60">1 hour</option>
-                      <option value="120">2 hours</option>
-                    </select>
-                  </motion.div>
+                    <div className="saas-fld">
+                      <label>
+                        Raison
+                        <span className="saas-required">*</span>
+                      </label>
+                      <textarea
+                        className="saas-textarea"
+                        value={formData.reason}
+                        onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
+                        placeholder="Expliquez pourquoi vous avez besoin d'accéder à ce site..."
+                        required
+                      />
+                    </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 }}
-                  >
-                    <Button type="submit" className="w-full" icon={Send}>
-                      Submit Request
-                    </Button>
-                  </motion.div>
-                </form>
-              </Card>
+                    <div className="saas-fld">
+                      <label>
+                        Durée (minutes)
+                        <span className="saas-required">*</span>
+                      </label>
+                      <input
+                        type="number"
+                        className="saas-input"
+                        value={formData.duration}
+                        onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
+                        min="1"
+                        max="120"
+                        required
+                      />
+                    </div>
+
+                    <div className="saas-btn-row">
+                      <button
+                        type="submit"
+                        className="saas-btn-primary"
+                        disabled={createRequest.isPending}
+                      >
+                        {createRequest.isPending ? 'Envoi en cours...' : 'Envoyer la demande'}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" style={{ width: '17px', height: '17px' }}>
+                          <line x1="22" y1="2" x2="11" y2="13" />
+                          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -333,78 +365,76 @@ function UserDashboard() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="p-8">
-                <motion.h2
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-2xl font-bold mb-6"
-                >
-                  My Access Requests
-                </motion.h2>
-                {requests.length === 0 ? (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-center py-12"
-                  >
-                    <List className="w-16 h-16 mx-auto text-gray-400 mb-4" />
-                    <p className="text-gray-400">No requests yet</p>
-                  </motion.div>
-                ) : (
-                  <div className="space-y-4">
-                    {requests.map((request, index) => (
-                      <motion.div
-                        key={request.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className="glass rounded-xl p-4 border border-white/10 card-hover"
-                      >
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <h3 className="font-semibold text-lg text-primary">{request.website_url}</h3>
-                            <p className="text-gray-400 text-sm mt-1">{request.reason}</p>
-                            <p className="text-gray-500 text-xs mt-2">
-                              {new Date(request.created_at).toLocaleString()}
-                            </p>
-                          </div>
-                          <Badge variant={getStatusBadgeVariant(request.status)}>
+              <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+                <div className="saas-form-card-head">
+                  <div className="saas-head-icon">
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="16" y1="13" x2="8" y2="13" />
+                      <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="saas-head-eyebrow">Historique</div>
+                    <div className="saas-head-title">Mes demandes d'accès</div>
+                  </div>
+                </div>
+
+                <div className="saas-form-body">
+                  {requestsLoading ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      Chargement...
+                    </div>
+                  ) : requests.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      <List style={{ width: '64px', height: '64px', margin: '0 auto 16px', opacity: 0.5 }} />
+                      <p>Aucune demande pour le moment</p>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {requests.map((request) => (
+                        <motion.div
+                          key={request.id}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          style={{
+                            background: '#1d1e22',
+                            border: '1px solid #32333a',
+                            borderRadius: '11px',
+                            padding: '16px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '16px'
+                          }}
+                        >
+                          <div style={{
+                            padding: '10px',
+                            borderRadius: '8px',
+                            background: request.status === 'approved' ? 'rgba(74,222,128,0.10)' : 
+                                       request.status === 'rejected' ? 'rgba(239,68,68,0.10)' : 'rgba(250,204,21,0.10)',
+                            color: request.status === 'approved' ? '#4ade80' : 
+                                   request.status === 'rejected' ? '#ef4444' : '#facc15'
+                          }}>
                             {getStatusIcon(request.status)}
-                            <span className="ml-1">{request.status.toUpperCase()}</span>
-                          </Badge>
-                        </div>
-                        
-                        {request.comments && request.comments.length > 0 && (
-                          <div className="mt-4 pt-4 border-t border-white/10">
-                            <h4 className="text-sm font-semibold text-gray-400 mb-2">Comments</h4>
-                            <div className="space-y-2">
-                              {request.comments.map((comment, idx) => (
-                                <div key={idx} className="glass rounded-lg p-2 text-sm">
-                                  <span className="text-primary font-semibold">{comment.username}:</span>
-                                  <span className="text-gray-300 ml-2">{comment.comment}</span>
-                                </div>
-                              ))}
+                          </div>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ fontSize: '14px', fontWeight: 500, color: '#f0efed', marginBottom: '4px' }}>
+                              {request.website_url}
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#9a9894' }}>
+                              {new Date(request.created_at).toLocaleDateString('fr-FR')}
                             </div>
                           </div>
-                        )}
-                        
-                        {request.status === 'PENDING' && (
-                          <motion.button
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            onClick={() => setCommentDialog({ open: true, requestId: request.id, comment: '' })}
-                            className="mt-4 text-sm text-primary hover:text-primary/80"
-                          >
-                            Add Comment
-                          </motion.button>
-                        )}
-                      </motion.div>
-                    ))}
-                  </div>
-                )}
-              </Card>
+                          <Badge variant={getStatusBadgeVariant(request.status)}>
+                            {request.status}
+                          </Badge>
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -419,86 +449,100 @@ function UserDashboard() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <Card className="p-8">
-                <motion.h2
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="text-2xl font-bold mb-6"
-                >
-                  Active Sessions
-                </motion.h2>
-                {sessions.length === 0 ? (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-center py-12"
-                  >
-                    <LinkIcon className="w-16 h-16 mx-auto text-gray-400 mb-4" />
-                    <p className="text-gray-400">No active sessions</p>
-                  </motion.div>
-                ) : (
-                  <div className="space-y-4">
-                    {sessions.map((session, index) => {
-                      const timeRemaining = formatTimeRemaining(session.expires_at)
-                      const isExpired = timeRemaining === 'Expired'
-                      return (
-                        <motion.div
-                          key={session.id}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: index * 0.1 }}
-                          className={`glass rounded-xl p-4 border ${isExpired ? 'border-danger/30' : 'border-white/10'} card-hover`}
-                        >
-                          <div className="flex justify-between items-start">
-                            <div>
-                              <h3 className="font-semibold text-lg text-primary">{session.website_url}</h3>
-                              <p className="text-gray-400 text-sm mt-1">
-                                Expires: {new Date(session.expires_at).toLocaleString()}
-                              </p>
-                            </div>
-                            <Badge variant={isExpired ? 'danger' : 'success'}>
-                              {isExpired ? <XCircle className="w-4 h-4" /> : <CheckCircle className="w-4 h-4" />}
-                              <span className="ml-1">{isExpired ? 'EXPIRED' : 'ACTIVE'}</span>
-                            </Badge>
-                          </div>
-                          
-                          <div className="mt-4 bg-darker/50 rounded-lg p-4">
-                            <p className="text-gray-400 text-xs mb-2">Time Remaining</p>
-                            <div className="text-3xl font-bold text-primary text-center">
-                              {timeRemaining}
-                            </div>
-                            <div className="w-full bg-white/10 rounded-full h-2 mt-2">
-                              <motion.div 
-                                className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full"
-                                animate={{
-                                  width: isExpired ? '0%' : `${Math.max(0, Math.min(100, (new Date(session.expires_at) - new Date()) / (session.duration * 60 * 1000) * 100))}%`
-                                }}
-                                transition={{ duration: 1 }}
-                              />
-                            </div>
-                          </div>
-                          
-                          {!isExpired && (
-                            <motion.a
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              whileHover={{ scale: 1.02 }}
-                              whileTap={{ scale: 0.98 }}
-                              href={session.website_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-4 w-full flex items-center justify-center gap-2 text-primary hover:text-primary/80 bg-white/5 hover:bg-white/10 rounded-lg py-3 transition-all"
-                            >
-                              <ExternalLink className="w-4 h-4" />
-                              <span>Open Website</span>
-                            </motion.a>
-                          )}
-                        </motion.div>
-                      )
-                    })}
+              <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+                <div className="saas-form-card-head">
+                  <div className="saas-head-icon">
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
                   </div>
-                )}
-              </Card>
+                  <div>
+                    <div className="saas-head-eyebrow">Sessions</div>
+                    <div className="saas-head-title">Sessions actives</div>
+                  </div>
+                </div>
+
+                <div className="saas-form-body">
+                  {sessionsLoading ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      Chargement...
+                    </div>
+                  ) : sessions.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      <LinkIcon style={{ width: '64px', height: '64px', margin: '0 auto 16px', opacity: 0.5 }} />
+                      <p>Aucune session active</p>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {sessions.map((session, index) => {
+                        const timeRemaining = formatTimeRemaining(session.expires_at)
+                        const isExpired = timeRemaining === 'Expired'
+                        return (
+                          <motion.div
+                            key={session.id}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            style={{
+                              background: isExpired ? 'rgba(239,68,68,0.10)' : 'rgba(74,222,128,0.10)',
+                              border: isExpired ? '1px solid rgba(239,68,68,0.2)' : '1px solid rgba(74,222,128,0.2)',
+                              borderRadius: '11px',
+                              padding: '16px'
+                            }}
+                          >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                              <div style={{ fontSize: '14px', fontWeight: 500, color: '#f0efed' }}>
+                                {session.website_url}
+                              </div>
+                              <div style={{
+                                padding: '6px 12px',
+                                borderRadius: '100px',
+                                fontSize: '12px',
+                                fontWeight: 500,
+                                background: isExpired ? 'rgba(239,68,68,0.20)' : 'rgba(74,222,128,0.20)',
+                                color: isExpired ? '#ef4444' : '#4ade80'
+                              }}>
+                                {timeRemaining}
+                              </div>
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#9a9894' }}>
+                              Expirera à: {new Date(session.expires_at).toLocaleString('fr-FR')}
+                            </div>
+                            {!isExpired && (
+                              <motion.a
+                                href={session.website_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.98 }}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  gap: '8px',
+                                  marginTop: '12px',
+                                  padding: '10px',
+                                  background: '#f97316',
+                                  color: '#fff',
+                                  borderRadius: '8px',
+                                  fontSize: '13px',
+                                  fontWeight: 500,
+                                  textDecoration: 'none',
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                <ExternalLink style={{ width: '14px', height: '14px' }} />
+                                Ouvrir le site
+                              </motion.a>
+                            )}
+                          </motion.div>
+                        )
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -507,31 +551,32 @@ function UserDashboard() {
         <Modal
           isOpen={commentDialog.open}
           onClose={() => setCommentDialog({ open: false, requestId: null, comment: '' })}
-          title="Add Comment"
+          title="Ajouter un commentaire"
         >
           <textarea
             value={commentDialog.comment}
             onChange={(e) => setCommentDialog({ ...commentDialog, comment: e.target.value })}
-            className="input-field mb-4"
+            className="saas-textarea"
             rows="3"
-            placeholder="Enter your comment..."
+            placeholder="Entrez votre commentaire..."
           />
-          <div className="flex gap-2">
-            <Button
+          <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
+            <button
               onClick={() => handleComment(commentDialog.requestId)}
-              icon={Send}
+              className="saas-btn-primary"
+              style={{ flex: 1 }}
             >
-              Submit
-            </Button>
-            <Button
-              variant="secondary"
+              Envoyer
+            </button>
+            <button
               onClick={() => setCommentDialog({ open: false, requestId: null, comment: '' })}
-              icon={X}
+              className="saas-btn-secondary"
             >
-              Cancel
-            </Button>
+              Annuler
+            </button>
           </div>
         </Modal>
+        </div>
       </main>
     </div>
   )

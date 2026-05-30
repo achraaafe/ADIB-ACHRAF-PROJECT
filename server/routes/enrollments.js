@@ -24,12 +24,12 @@ router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    if (user.role !== 'STUDENT') {
+    if (user.role.toLowerCase() !== 'student') {
       return res.status(400).json({ message: 'Only students can be enrolled' });
     }
 
     // Check if teacher can modify this class
-    if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -56,9 +56,9 @@ router.get('/', authenticateToken, (req, res) => {
   try {
     let enrollments;
 
-    if (req.user.role === 'ADMIN') {
+    if (req.user.role.toLowerCase() === 'admin') {
       enrollments = db.enrollments.getAll();
-    } else if (req.user.role === 'TEACHER') {
+    } else if (req.user.role.toLowerCase() === 'teacher') {
       // Get enrollments for teacher's classes
       const teacherClasses = db.classes.filter(c => c.teacher_id === req.user.id);
       const classIds = teacherClasses.map(c => c.id);
@@ -93,7 +93,7 @@ router.get('/class/:classId', authenticateToken, isTeacherOrAdmin, (req, res) =>
     }
 
     // Check if teacher can access this class
-    if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -121,7 +121,7 @@ router.delete('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
     }
 
     // Check if teacher can modify this enrollment
-    if (req.user.role === 'TEACHER') {
+    if (req.user.role.toLowerCase() === 'teacher') {
       const classData = db.classes.find(c => c.id === enrollment.class_id);
       if (classData.teacher_id !== req.user.id) {
         return res.status(403).json({ message: 'Access denied' });

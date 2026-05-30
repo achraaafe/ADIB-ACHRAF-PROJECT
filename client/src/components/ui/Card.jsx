@@ -7,13 +7,40 @@ const Card = ({
   className = '',
   ...props 
 }) => {
-  const baseStyles = 'rounded-2xl border backdrop-blur-xl'
-  
-  const variants = {
-    default: 'glass border-white/10 shadow-2xl',
-    primary: 'bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20 shadow-lg shadow-primary/10',
-    success: 'bg-gradient-to-br from-success/10 to-emerald-600/10 border-success/20 shadow-lg shadow-success/10',
-    danger: 'bg-gradient-to-br from-danger/10 to-red-600/10 border-danger/20 shadow-lg shadow-danger/10',
+  const getCardStyle = () => {
+    const baseStyle = {
+      borderRadius: '22px',
+      border: '1px solid',
+      backdropFilter: 'blur(20px)'
+    }
+    
+    const variantStyles = {
+      default: {
+        background: 'rgba(29,30,34,0.80)',
+        borderColor: 'rgba(50,51,58,0.50)',
+        boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)'
+      },
+      primary: {
+        background: 'linear-gradient(135deg, rgba(249,115,22,0.10), rgba(156,152,148,0.10))',
+        borderColor: 'rgba(249,115,22,0.20)',
+        boxShadow: '0 25px 50px -12px rgba(249,115,22,0.10)'
+      },
+      success: {
+        background: 'linear-gradient(135deg, rgba(34,197,94,0.10), rgba(16,185,129,0.10))',
+        borderColor: 'rgba(34,197,94,0.20)',
+        boxShadow: '0 25px 50px -12px rgba(34,197,94,0.10)'
+      },
+      danger: {
+        background: 'linear-gradient(135deg, rgba(239,68,68,0.10), rgba(220,38,38,0.10))',
+        borderColor: 'rgba(239,68,68,0.20)',
+        boxShadow: '0 25px 50px -12px rgba(239,68,68,0.10)'
+      }
+    }
+    
+    return {
+      ...baseStyle,
+      ...variantStyles[variant]
+    }
   }
   
   return (
@@ -26,7 +53,8 @@ const Card = ({
         borderColor: 'rgba(255, 255, 255, 0.3)',
       } : {}}
       transition={{ duration: 0.3 }}
-      className={`${baseStyles} ${variants[variant]} ${className}`}
+      style={getCardStyle()}
+      className={className}
       {...props}
     >
       {children}

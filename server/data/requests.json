@@ -404,8 +404,110 @@
     "website_url": "https://www.youtube.com/",
     "reason": "je veut etudier un courses de ccna pour 1 h",
     "duration": 60,
-    "status": "pending",
+    "status": "rejected",
     "created_at": "2026-05-18T17:42:06.525Z",
-    "id": 39
+    "id": 39,
+    "updated_at": "2026-05-25T00:45:37.167Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://www.youtube.com/",
+    "reason": "rfrwfw",
+    "duration": 30,
+    "status": "rejected",
+    "created_at": "2026-05-20T23:06:05.010Z",
+    "id": 40,
+    "updated_at": "2026-05-25T00:45:37.015Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://www.youtube.com/",
+    "reason": "4c4tg",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-20T23:06:42.002Z",
+    "id": 41,
+    "updated_at": "2026-05-25T00:45:36.848Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://www.youtube.com/",
+    "reason": "rwgwrgwr",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-20T23:11:59.228Z",
+    "id": 42,
+    "updated_at": "2026-05-25T00:45:36.679Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+    "reason": "rfg45g5g",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-21T21:26:58.597Z",
+    "id": 43,
+    "updated_at": "2026-05-25T00:45:36.448Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+    "reason": "tjhtjt",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-21T21:49:59.364Z",
+    "id": 44,
+    "updated_at": "2026-05-25T00:45:36.088Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+    "reason": "5eue5i",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-21T21:50:15.255Z",
+    "id": 45,
+    "updated_at": "2026-05-25T00:45:35.640Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+    "reason": "rfg31g3r",
+    "duration": 20,
+    "status": "approved",
+    "created_at": "2026-05-25T00:45:58.808Z",
+    "id": 46,
+    "expires_at": "2026-05-25T01:06:01.359Z",
+    "updated_at": "2026-05-25T00:46:01.360Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+    "reason": "2ff ",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-25T01:13:24.840Z",
+    "id": 47,
+    "updated_at": "2026-05-25T01:42:15.031Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+    "reason": "wrgg",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-05-25T01:14:46.255Z",
+    "id": 48,
+    "updated_at": "2026-05-25T01:42:15.703Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+    "reason": "r3ff",
+    "duration": 30,
+    "status": "rejected",
+    "created_at": "2026-05-25T01:43:15.536Z",
+    "id": 49,
+    "updated_at": "2026-05-25T01:43:21.144Z"
   }
 ]

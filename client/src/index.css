@@ -3,9 +3,44 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Modern Color Palette */
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --secondary: #8b5cf6;
+    --secondary-dark: #7c3aed;
+    --secondary-light: #a78bfa;
+    --accent: #06b6d4;
+    --accent-dark: #0891b2;
+    --accent-light: #22d3ee;
+    --success: #10b981;
+    --success-dark: #059669;
+    --success-light: #34d399;
+    --warning: #f59e0b;
+    --warning-dark: #d97706;
+    --warning-light: #fbbf24;
+    --danger: #ef4444;
+    --danger-dark: #dc2626;
+    --danger-light: #f87171;
+    
+    /* Background Colors */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-card: rgba(30, 41, 59, 0.8);
+    
+    /* Text Colors */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
   body {
-    @apply bg-darker text-white antialiased;
+    @apply bg-slate-900 text-slate-50 antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
   
   html {
@@ -18,17 +53,17 @@
   }
   
   ::-webkit-scrollbar-track {
-    @apply bg-darker;
+    @apply bg-slate-800;
   }
   
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary/50 rounded-full hover:bg-primary/70 transition-colors;
+    @apply bg-indigo-500/50 rounded-full hover:bg-indigo-500/70 transition-colors;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply glass rounded-2xl p-8 border border-white/10 shadow-2xl;
+    @apply bg-slate-800/80 backdrop-blur-xl rounded-2xl p-8 border border-white/10 shadow-2xl;
   }
   
   .glass {
@@ -40,31 +75,31 @@
   }
   
   .btn-primary {
-    @apply bg-gradient-to-r from-primary via-purple-500 to-secondary text-white font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-primary/40 transform hover:scale-105 active:scale-95;
+    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transform hover:scale-105 active:scale-95;
   }
   
   .btn-secondary {
-    @apply glass text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 hover:shadow-lg active:scale-95;
+    @apply glass text-white font-medium px-6 py-3 rounded-xl hover:bg-white/10 transition-all duration-300 hover:shadow-lg active:scale-95 border border-white/10;
   }
   
   .btn-success {
-    @apply bg-gradient-to-r from-success to-emerald-600 text-white font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg shadow-success/25 hover:shadow-success/40 transform hover:scale-105 active:scale-95;
+    @apply bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all duration-300 shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transform hover:scale-105 active:scale-95;
   }
   
   .btn-danger {
-    @apply bg-gradient-to-r from-danger to-red-600 text-white font-bold px-6 py-3 rounded-lg hover:opacity-90 transition-all duration-300 shadow-lg shadow-danger/25 hover:shadow-danger/40 transform hover:scale-105 active:scale-95;
+    @apply bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-3 rounded-xl hover:opacity-90 transition-all duration-300 shadow-lg shadow-red-500/25 hover:shadow-red-500/40 transform hover:scale-105 active:scale-95;
   }
   
   .input-field {
-    @apply glass rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 w-full transition-all duration-300 border border-white/10;
+    @apply bg-slate-800 rounded-xl px-4 py-3 text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 w-full transition-all duration-300 border border-white/10;
   }
   
   .sidebar-link {
-    @apply flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-all duration-300 cursor-pointer;
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-all duration-300 cursor-pointer;
   }
   
   .sidebar-link.active {
-    @apply bg-gradient-to-r from-primary/20 to-secondary/20 text-primary border border-primary/30;
+    @apply bg-gradient-to-r from-indigo-500/20 to-purple-500/20 text-indigo-400 border border-indigo-500/30;
   }
   
   .status-badge {
@@ -72,27 +107,27 @@
   }
   
   .status-pending {
-    @apply bg-warning/20 text-warning border border-warning/30;
+    @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
   }
   
   .status-approved {
-    @apply bg-success/20 text-success border border-success/30;
+    @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
   }
   
   .status-rejected {
-    @apply bg-danger/20 text-danger border border-danger/30;
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] hover:border-primary/30;
+    @apply transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] hover:border-indigo-500/30;
   }
   
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-purple-500 to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 bg-clip-text text-transparent;
   }
   
   .glow-effect {
-    @apply shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow duration-300;
+    @apply shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-shadow duration-300;
   }
   
   .shimmer {

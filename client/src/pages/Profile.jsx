@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '../context/AuthContext'
-import axios from 'axios'
 import { User, Mail, Calendar, Shield, Edit, Save, X, Check } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
@@ -9,39 +7,37 @@ import Input from '../components/ui/Input'
 import Badge from '../components/ui/Badge'
 import AnimatedBackground from '../components/animations/AnimatedBackground'
 import { useNotification } from '../hooks/useNotification'
+import { useAuthStore } from '../store/auth.store'
+import { useCurrentUser, useUpdateProfile } from '../hooks/useAuth'
+import { CardSkeleton } from '../components/ui/LoadingSkeleton'
 
 function Profile() {
-  const { user } = useAuth()
+  const user = useAuthStore((state) => state.user)
   const { notification, showNotification, hideNotification } = useNotification()
-  const [profile, setProfile] = useState(null)
   const [editing, setEditing] = useState(false)
   const [formData, setFormData] = useState({
     full_name: '',
     email: ''
   })
 
-  useEffect(() => {
-    fetchProfile()
-  }, [])
+  // Use React Query hooks for data fetching
+  const { data: profile, isLoading, refetch } = useCurrentUser()
+  const updateProfile = useUpdateProfile()
 
-  const fetchProfile = async () => {
-    try {
-      const response = await axios.get('/api/auth/profile')
-      setProfile(response.data)
+  useEffect(() => {
+    if (profile) {
       setFormData({
-        full_name: response.data.full_name || '',
-        email: response.data.email || ''
+        full_name: profile.full_name || '',
+        email: profile.email || ''
       })
-    } catch (err) {
-      console.error('Error fetching profile:', err)
     }
-  }
+  }, [profile])
 
   const handleUpdate = async (e) => {
     e.preventDefault()
     try {
-      await axios.put('/api/auth/profile', formData)
-      setProfile({ ...profile, ...formData })
+      await updateProfile.mutateAsync(formData)
+      refetch()
       setEditing(false)
       showNotification('success', 'Profile updated successfully')
     } catch (err) {
@@ -49,44 +45,57 @@ function Profile() {
     }
   }
 
-  if (!profile) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen bg-darker flex items-center justify-center">
-        <AnimatedBackground />
-        <Card className="p-8 relative z-10">
-          <div className="text-center">Loading...</div>
-        </Card>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
+        <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+          <div className="saas-form-body">
+            <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+              Chargement...
+            </div>
+          </div>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-darker">
-      <AnimatedBackground />
-      
+    <div style={{ minHeight: '100vh', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="container mx-auto px-6 py-8 relative z-10"
+        className="saas-content"
       >
-        <Card className="max-w-2xl mx-auto p-8">
+        <div className="saas-content-inner" style={{ gridTemplateColumns: '1fr', maxWidth: '600px' }}>
+        <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center mb-8"
+            className="saas-form-card-head"
+            style={{ textAlign: 'center' }}
           >
             <motion.div
               animate={{ rotate: [0, 5, -5, 0] }}
               transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-              className="inline-block mb-4"
+              style={{ display: 'inline-block', marginBottom: '16px' }}
             >
-              <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto shadow-lg shadow-primary/25">
-                <User className="w-10 h-10 text-white" />
+              <div style={{
+                width: '80px',
+                height: '80px',
+                background: '#f97316',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto',
+                boxShadow: '0 4px 14px rgba(249,115,22,0.35)'
+              }}>
+                <User style={{ width: '40px', height: '40px', color: '#fff' }} />
               </div>
             </motion.div>
-            <h2 className="text-3xl font-bold gradient-text mb-2">User Profile</h2>
-            <p className="text-gray-400">Manage your account information</p>
+            <div className="saas-head-eyebrow">Profil</div>
+            <div className="saas-head-title">Profil utilisateur</div>
           </motion.div>
 
           {/* Notification */}
@@ -96,9 +105,15 @@ function Profile() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className={`mb-6 p-4 rounded-lg ${
-                  notification.type === 'success' ? 'bg-success/20 text-success' : 'bg-danger/20 text-danger'
-                }`}
+                style={{
+                  marginBottom: '24px',
+                  padding: '12px 16px',
+                  borderRadius: '11px',
+                  background: notification.type === 'success' ? 'rgba(74,222,128,0.10)' : 'rgba(239,68,68,0.10)',
+                  border: notification.type === 'success' ? '1px solid rgba(74,222,128,0.2)' : '1px solid rgba(239,68,68,0.2)',
+                  color: notification.type === 'success' ? '#4ade80' : '#ef4444',
+                  fontSize: '14px'
+                }}
               >
                 {notification.message}
               </motion.div>
@@ -106,17 +121,28 @@ function Profile() {
           </AnimatePresence>
 
           {/* Profile Info */}
-          <div className="space-y-6">
+          <div className="saas-form-body">
             {/* Username */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <label className="block text-gray-400 text-sm mb-2">Username</label>
-              <div className="glass rounded-lg px-4 py-3 text-white flex items-center gap-3">
-                <User className="w-5 h-5 text-primary" />
-                <span>{profile.username}</span>
+              <div className="saas-fld">
+                <label>Nom d'utilisateur</label>
+                <div style={{
+                  background: '#1d1e22',
+                  border: '1px solid #32333a',
+                  borderRadius: '8px',
+                  padding: '12px 16px',
+                  color: '#f0efed',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px'
+                }}>
+                  <User style={{ width: '16px', height: '16px', color: '#f97316' }} />
+                  <span>{profile.username}</span>
+                </div>
               </div>
             </motion.div>
 
@@ -126,12 +152,30 @@ function Profile() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <label className="block text-gray-400 text-sm mb-2">Role</label>
-              <div className="glass rounded-lg px-4 py-3 text-white flex items-center gap-3">
-                <Shield className="w-5 h-5 text-primary" />
-                <Badge variant={profile.role === 'admin' ? 'primary' : 'secondary'}>
-                  {profile.role.toUpperCase()}
-                </Badge>
+              <div className="saas-fld">
+                <label>Rôle</label>
+                <div style={{
+                  background: '#1d1e22',
+                  border: '1px solid #32333a',
+                  borderRadius: '8px',
+                  padding: '12px 16px',
+                  color: '#f0efed',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px'
+                }}>
+                  <Shield style={{ width: '16px', height: '16px', color: '#f97316' }} />
+                  <span style={{
+                    padding: '4px 12px',
+                    borderRadius: '100px',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    background: profile.role === 'admin' ? 'rgba(249,115,22,0.20)' : 'rgba(156,152,148,0.20)',
+                    color: profile.role === 'admin' ? '#f97316' : '#9a9894'
+                  }}>
+                    {profile.role.toUpperCase()}
+                  </span>
+                </div>
               </div>
             </motion.div>
 
@@ -140,30 +184,40 @@ function Profile() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 onSubmit={handleUpdate}
-                className="space-y-4"
               >
-                <Input
-                  label="Full Name"
-                  icon={User}
-                  type="text"
-                  value={formData.full_name}
-                  onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                />
+                <div className="saas-fld">
+                  <label>
+                    Nom complet
+                    <span className="saas-required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    className="saas-input"
+                    value={formData.full_name}
+                    onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                  />
+                </div>
 
-                <Input
-                  label="Email"
-                  icon={Mail}
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                />
+                <div className="saas-fld">
+                  <label>
+                    Email
+                    <span className="saas-required">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    className="saas-input"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  />
+                </div>
 
-                <div className="flex gap-2">
-                  <Button type="submit" icon={Save}>
-                    Save Changes
-                  </Button>
-                  <Button
-                    variant="secondary"
+                <div className="saas-btn-row">
+                  <button type="submit" className="saas-btn-primary">
+                    Enregistrer
+                  </button>
+                  <button
+                    type="button"
+                    className="saas-btn-secondary"
                     onClick={() => {
                       setEditing(false)
                       setFormData({
@@ -171,27 +225,36 @@ function Profile() {
                         email: profile.email || ''
                       })
                     }}
-                    icon={X}
                   >
-                    Cancel
-                  </Button>
+                    Annuler
+                  </button>
                 </div>
               </motion.form>
             ) : (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="space-y-4"
               >
                 <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.3 }}
                 >
-                  <label className="block text-gray-400 text-sm mb-2">Full Name</label>
-                  <div className="glass rounded-lg px-4 py-3 text-white flex items-center gap-3">
-                    <User className="w-5 h-5 text-gray-400" />
-                    <span>{profile.full_name || 'Not set'}</span>
+                  <div className="saas-fld">
+                    <label>Nom complet</label>
+                    <div style={{
+                      background: '#1d1e22',
+                      border: '1px solid #32333a',
+                      borderRadius: '8px',
+                      padding: '12px 16px',
+                      color: '#f0efed',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      <User style={{ width: '16px', height: '16px', color: '#9a9894' }} />
+                      <span>{profile.full_name || 'Non défini'}</span>
+                    </div>
                   </div>
                 </motion.div>
 
@@ -200,10 +263,21 @@ function Profile() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.4 }}
                 >
-                  <label className="block text-gray-400 text-sm mb-2">Email</label>
-                  <div className="glass rounded-lg px-4 py-3 text-white flex items-center gap-3">
-                    <Mail className="w-5 h-5 text-gray-400" />
-                    <span>{profile.email || 'Not set'}</span>
+                  <div className="saas-fld">
+                    <label>Email</label>
+                    <div style={{
+                      background: '#1d1e22',
+                      border: '1px solid #32333a',
+                      borderRadius: '8px',
+                      padding: '12px 16px',
+                      color: '#f0efed',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      <Mail style={{ width: '16px', height: '16px', color: '#9a9894' }} />
+                      <span>{profile.email || 'Non défini'}</span>
+                    </div>
                   </div>
                 </motion.div>
 
@@ -212,10 +286,21 @@ function Profile() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.5 }}
                 >
-                  <label className="block text-gray-400 text-sm mb-2">Member Since</label>
-                  <div className="glass rounded-lg px-4 py-3 text-white flex items-center gap-3">
-                    <Calendar className="w-5 h-5 text-gray-400" />
-                    <span>{new Date(profile.created_at).toLocaleDateString()}</span>
+                  <div className="saas-fld">
+                    <label>Membre depuis</label>
+                    <div style={{
+                      background: '#1d1e22',
+                      border: '1px solid #32333a',
+                      borderRadius: '8px',
+                      padding: '12px 16px',
+                      color: '#f0efed',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px'
+                    }}>
+                      <Calendar style={{ width: '16px', height: '16px', color: '#9a9894' }} />
+                      <span>{new Date(profile.created_at).toLocaleDateString('fr-FR')}</span>
+                    </div>
                   </div>
                 </motion.div>
 
@@ -224,14 +309,19 @@ function Profile() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
                 >
-                  <Button onClick={() => setEditing(true)} icon={Edit} className="w-full">
-                    Edit Profile
-                  </Button>
+                  <button
+                    onClick={() => setEditing(true)}
+                    className="saas-btn-primary"
+                    style={{ width: '100%' }}
+                  >
+                    Modifier le profil
+                  </button>
                 </motion.div>
               </motion.div>
             )}
           </div>
-        </Card>
+        </div>
+        </div>
       </motion.div>
     </div>
   )

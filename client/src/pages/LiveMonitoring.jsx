@@ -10,9 +10,7 @@ import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import AnimatedBackground from '../components/animations/AnimatedBackground'
-import io from 'socket.io-client'
-
-const socket = io('http://localhost:5000')
+import { websocketService } from '../services/websocket.service'
 
 function LiveMonitoring() {
   const { user } = useAuth()
@@ -27,20 +25,25 @@ function LiveMonitoring() {
 
   useEffect(() => {
     if (user) {
-      socket.emit('join-admin')
+      websocketService.connect()
+      websocketService.emitAdminJoin()
       fetchClasses()
       fetchActivePolicies()
     }
 
     // Listen for policy changes
-    socket.on('policy-changed', (data) => {
+    const handlePolicyChanged = (data) => {
+      console.log('🔄 Policy changed event received:', data)
       setActivePolicies(prev => ({
         ...prev,
         [data.class_id]: data.new_policy_id
       }))
       setLastUpdate(new Date())
       showNotification('info', `Policy changed for ${data.class_name}`)
-    })
+    }
+
+    // Register event listener
+    websocketService.onPolicyChanged(handlePolicyChanged)
 
     // Update current time every second
     const timeInterval = setInterval(() => {
@@ -53,11 +56,12 @@ function LiveMonitoring() {
     }, 30000)
 
     return () => {
-      socket.off('policy-changed')
+      console.log('🧹 Cleaning up LiveMonitoring WebSocket listeners')
+      websocketService.off('policy-changed')
       clearInterval(timeInterval)
       clearInterval(policyInterval)
     }
-  }, [user])
+  }, [user, showNotification])
 
   const fetchClasses = async () => {
     try {

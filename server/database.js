@@ -129,12 +129,16 @@ const initializeAdmin = () => {
     users.insert({
       username: 'admin',
       password: hashedPassword,
-      role: 'admin',
+      role: 'ADMIN',
       email: 'admin@edunet.com',
       full_name: 'Administrator',
       created_at: new Date().toISOString()
     });
     console.log('Default admin user created');
+  } else if (existingAdmin.role.toLowerCase() !== 'admin') {
+    // Update existing admin user to have ADMIN role
+    users.update(existingAdmin.id, { role: 'ADMIN' });
+    console.log('Admin user role updated to ADMIN');
   }
 };
 

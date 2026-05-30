@@ -483,5 +483,284 @@
     },
     "created_at": "2026-05-18T17:42:06.528Z",
     "id": 45
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-05-20T23:06:05.012Z",
+    "id": 46
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/",
+      "duration": 20
+    },
+    "created_at": "2026-05-20T23:06:42.003Z",
+    "id": 47
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/",
+      "duration": 20
+    },
+    "created_at": "2026-05-20T23:11:59.230Z",
+    "id": 48
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+      "duration": 20
+    },
+    "created_at": "2026-05-21T21:26:58.597Z",
+    "id": 49
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+      "duration": 20
+    },
+    "created_at": "2026-05-21T21:49:59.365Z",
+    "id": 50
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB",
+      "duration": 20
+    },
+    "created_at": "2026-05-21T21:50:15.257Z",
+    "id": 51
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 45,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB"
+    },
+    "created_at": "2026-05-25T00:45:35.640Z",
+    "id": 52
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 44,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB"
+    },
+    "created_at": "2026-05-25T00:45:36.088Z",
+    "id": 53
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 43,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/watch?v=M_4lSlXe7j0&list=RDBAmqge-cQvE&index=2&pp=8AUB"
+    },
+    "created_at": "2026-05-25T00:45:36.448Z",
+    "id": 54
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 42,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-05-25T00:45:36.680Z",
+    "id": 55
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 41,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-05-25T00:45:36.848Z",
+    "id": 56
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 40,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-05-25T00:45:37.016Z",
+    "id": 57
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 39,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-05-25T00:45:37.168Z",
+    "id": 58
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+      "duration": 20
+    },
+    "created_at": "2026-05-25T00:45:58.810Z",
+    "id": 59
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 46,
+      "target_user_id": 1,
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+      "duration": 20
+    },
+    "created_at": "2026-05-25T00:46:01.361Z",
+    "id": 60
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:12"
+    },
+    "created_at": "2026-05-25T01:12:22.440Z",
+    "id": 61
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+      "duration": 20
+    },
+    "created_at": "2026-05-25T01:13:24.842Z",
+    "id": 62
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+      "duration": 20
+    },
+    "created_at": "2026-05-25T01:14:46.257Z",
+    "id": 63
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:41"
+    },
+    "created_at": "2026-05-25T01:41:59.510Z",
+    "id": 64
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 47,
+      "target_user_id": 2,
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM"
+    },
+    "created_at": "2026-05-25T01:42:15.031Z",
+    "id": 65
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 48,
+      "target_user_id": 2,
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM"
+    },
+    "created_at": "2026-05-25T01:42:15.703Z",
+    "id": 66
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "old_policy_id": null,
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:42"
+    },
+    "created_at": "2026-05-25T01:42:59.527Z",
+    "id": 67
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM",
+      "duration": 30
+    },
+    "created_at": "2026-05-25T01:43:15.537Z",
+    "id": 68
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 49,
+      "target_user_id": 1,
+      "website_url": "https://payment.flywire.com/pay/payment?recipient=JVM"
+    },
+    "created_at": "2026-05-25T01:43:21.145Z",
+    "id": 69
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "03:22"
+    },
+    "created_at": "2026-05-25T02:22:32.872Z",
+    "id": 70
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "old_policy_id": 1,
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "03:24"
+    },
+    "created_at": "2026-05-25T02:24:32.902Z",
+    "id": 71
   }
 ]

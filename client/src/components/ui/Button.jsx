@@ -10,27 +10,70 @@ const Button = ({
   className = '',
   ...props 
 }) => {
-  const baseStyles = 'font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed'
-  
-  const variants = {
-    primary: 'bg-gradient-to-r from-primary via-purple-500 to-secondary text-white shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-105 active:scale-95',
-    secondary: 'glass text-white border border-white/20 hover:bg-white/10 hover:border-white/30',
-    success: 'bg-gradient-to-r from-success to-emerald-600 text-white shadow-lg shadow-success/25 hover:shadow-success/40 hover:scale-105 active:scale-95',
-    danger: 'bg-gradient-to-r from-danger to-red-600 text-white shadow-lg shadow-danger/25 hover:shadow-danger/40 hover:scale-105 active:scale-95',
-    ghost: 'text-gray-300 hover:text-white hover:bg-white/5',
-  }
-  
-  const sizes = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
+  const getButtonStyle = () => {
+    const baseStyle = {
+      fontFamily: '"Outfit", sans-serif',
+      fontWeight: 600,
+      borderRadius: '8px',
+      transition: 'all 0.18s',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '8px',
+      cursor: loading ? 'not-allowed' : 'pointer',
+      opacity: loading ? 0.5 : 1
+    }
+    
+    const sizeStyles = {
+      sm: { padding: '8px 16px', fontSize: '13px' },
+      md: { padding: '10px 20px', fontSize: '14px' },
+      lg: { padding: '12px 24px', fontSize: '15px' }
+    }
+    
+    const variantStyles = {
+      primary: {
+        background: '#f97316',
+        color: '#fff',
+        border: 'none',
+        boxShadow: '0 4px 14px rgba(249,115,22,0.35)'
+      },
+      secondary: {
+        background: '#1d1e22',
+        color: '#9a9894',
+        border: '1px solid #32333a'
+      },
+      success: {
+        background: '#22c55e',
+        color: '#fff',
+        border: 'none',
+        boxShadow: '0 4px 14px rgba(34,197,94,0.35)'
+      },
+      danger: {
+        background: '#ef4444',
+        color: '#fff',
+        border: 'none',
+        boxShadow: '0 4px 14px rgba(239,68,68,0.35)'
+      },
+      ghost: {
+        background: 'transparent',
+        color: '#9a9894',
+        border: 'none'
+      }
+    }
+    
+    return {
+      ...baseStyle,
+      ...sizeStyles[size],
+      ...variantStyles[variant]
+    }
   }
   
   return (
     <motion.button
       whileHover={{ scale: loading ? 1 : 1.02 }}
       whileTap={{ scale: loading ? 1 : 0.98 }}
-      className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      style={getButtonStyle()}
+      className={className}
       disabled={loading}
       {...props}
     >

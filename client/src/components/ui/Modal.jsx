@@ -26,27 +26,44 @@ const Modal = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(0,0,0,0.60)',
+              backdropFilter: 'blur(4px)',
+              zIndex: 50
+            }}
           />
           
           {/* Modal */}
-          <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
+          <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, padding: '16px' }}>
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.2 }}
-              className={`glass-card w-full ${sizes[size]} ${className}`}
+              className={`saas-form-card ${className}`}
+              style={{ animation: 'none', opacity: 1, transform: 'none', width: '100%', maxWidth: sizes[size] }}
             >
               {/* Header */}
               {title && (
-                <div className="flex justify-between items-center mb-6">
-                  <h3 className="text-2xl font-bold">{title}</h3>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+                  <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#f0efed' }}>{title}</h3>
                   <button
                     onClick={onClose}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      color: '#9a9894',
+                      cursor: 'pointer',
+                      padding: '4px',
+                      transition: 'all 0.18s',
+                      borderRadius: '4px'
+                    }}
+                    onMouseEnter={(e) => e.target.style.color = '#f0efed'}
+                    onMouseLeave={(e) => e.target.style.color = '#9a9894'}
                   >
-                    <X className="w-6 h-6" />
+                    <X style={{ width: '24px', height: '24px' }} />
                   </button>
                 </div>
               )}

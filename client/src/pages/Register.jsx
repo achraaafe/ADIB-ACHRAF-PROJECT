@@ -1,156 +1,175 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { useAuth } from '../context/AuthContext'
 import { useNavigate, Link } from 'react-router-dom'
-import { Lock, User, Mail, ArrowRight, UserPlus } from 'lucide-react'
-import Button from '../components/ui/Button'
-import Input from '../components/ui/Input'
-import Card from '../components/ui/Card'
-import AnimatedBackground from '../components/animations/AnimatedBackground'
-import AnimatedText from '../components/animations/AnimatedText'
+import { useRegister } from '../hooks/useAuth'
 
 function Register() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
-  const { register } = useAuth()
+  const registerMutation = useRegister()
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
     try {
-      await register(username, email, password)
-      navigate('/dashboard')
+      await registerMutation.mutateAsync({ username, email, password })
+      navigate('/login')
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed')
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-darker relative overflow-hidden">
-      <AnimatedBackground />
-      
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md px-4 relative z-10"
+        style={{ width: '100%', maxWidth: '480px', padding: '20px' }}
       >
-        <Card className="p-8">
-          {/* Logo and Title */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-center mb-8"
-          >
-            <motion.div
-              animate={{ rotate: [0, 5, -5, 0] }}
-              transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-              className="inline-block mb-4"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-primary/25">
-                <UserPlus className="w-8 h-8 text-white" />
+        {/* Logo */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          style={{ textAlign: 'center', marginBottom: '40px' }}
+        >
+          <div style={{
+            width: '64px',
+            height: '64px',
+            background: '#f97316',
+            borderRadius: '16px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            margin: '0 auto 20px',
+            boxShadow: '0 4px 14px rgba(249,115,22,0.35)'
+          }}>
+            <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '32px', height: '32px', stroke: '#fff' }}>
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+          </div>
+          <h1 style={{ fontSize: '36px', fontWeight: 800, color: '#f0efed', letterSpacing: '-1px', marginBottom: '8px' }}>
+            Edu<span style={{ color: '#f97316' }}>Net</span>
+          </h1>
+          <p style={{ fontSize: '15px', color: '#9a9894', fontWeight: 400 }}>
+            Créez votre compte
+          </p>
+        </motion.div>
+
+        {/* Form Card */}
+        <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+          <div className="saas-form-card-head">
+            <div className="saas-head-icon">
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+              </svg>
+            </div>
+            <div>
+              <div className="saas-head-eyebrow">Inscription</div>
+              <div className="saas-head-title">Rejoignez EduNet</div>
+            </div>
+          </div>
+
+          <div className="saas-form-body">
+            {/* Error Message */}
+            {error && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                  background: 'rgba(239,68,68,0.10)',
+                  border: '1px solid rgba(239,68,68,0.2)',
+                  color: '#ef4444',
+                  padding: '12px 16px',
+                  borderRadius: '11px',
+                  marginBottom: '20px',
+                  fontSize: '14px'
+                }}
+              >
+                {error}
+              </motion.div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+              <div className="saas-fld">
+                <label>
+                  Nom d'utilisateur
+                  <span className="saas-required">*</span>
+                </label>
+                <input
+                  type="text"
+                  className="saas-input"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Choisissez un nom d'utilisateur"
+                  required
+                />
               </div>
-            </motion.div>
-            <AnimatedText
-              text="EDUNET"
-              className="text-4xl font-bold gradient-text mb-2"
-              delay={0.2}
-            />
-            <p className="text-gray-400">Create your account</p>
-          </motion.div>
 
-          {/* Error Message */}
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="bg-danger/20 border border-danger/50 text-danger px-4 py-3 rounded-lg mb-6"
-            >
-              {error}
-            </motion.div>
-          )}
+              <div className="saas-fld">
+                <label>
+                  Email
+                  <span className="saas-required">*</span>
+                </label>
+                <input
+                  type="email"
+                  className="saas-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Entrez votre email"
+                  required
+                />
+              </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <Input
-                label="Username"
-                icon={User}
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Choose a username"
-                required
-              />
-            </motion.div>
+              <div className="saas-fld">
+                <label>
+                  Mot de passe
+                  <span className="saas-required">*</span>
+                </label>
+                <input
+                  type="password"
+                  className="saas-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Créez un mot de passe"
+                  required
+                />
+              </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <Input
-                label="Email"
-                icon={Mail}
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                required
-              />
-            </motion.div>
+              <div className="saas-btn-row">
+                <button
+                  type="submit"
+                  className="saas-btn-primary"
+                  disabled={registerMutation.isPending}
+                >
+                  {registerMutation.isPending ? 'Création en cours...' : 'Créer un compte'}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" style={{ width: '17px', height: '17px' }}>
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+            </form>
 
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <Input
-                label="Password"
-                icon={Lock}
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a password"
-                required
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <Button type="submit" className="w-full" icon={ArrowRight}>
-                Create Account
-              </Button>
-            </motion.div>
-          </form>
-
-          {/* Login Link */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="mt-6 text-center"
-          >
-            <p className="text-gray-400">
-              Already have an account?{' '}
-              <Link to="/login" className="text-primary hover:text-secondary transition-colors font-semibold">
-                Sign In
+            {/* Login Link */}
+            <div style={{ marginTop: '24px', textAlign: 'center', fontSize: '14px', color: '#9a9894' }}>
+              Déjà un compte?{' '}
+              <Link to="/login" style={{ color: '#f97316', textDecoration: 'none', fontWeight: 600 }}>
+                Se connecter
               </Link>
-            </p>
-          </motion.div>
-        </Card>
+            </div>
+          </div>
+        </div>
       </motion.div>
     </div>
   )

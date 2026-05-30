@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../database');
-const { authenticateToken, isTeacherOrAdmin } = require('../middleware/rbac');
+const { authenticateToken, isTeacherOrAdmin, isAdmin } = require('../middleware/rbac');
 
 // Create a new class (TEACHER or ADMIN only)
 router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
@@ -34,9 +34,9 @@ router.get('/', authenticateToken, (req, res) => {
     
     // Filter based on user role
     let filteredClasses;
-    if (req.user.role === 'ADMIN') {
+    if (req.user.role.toLowerCase() === 'admin') {
       filteredClasses = allClasses;
-    } else if (req.user.role === 'TEACHER') {
+    } else if (req.user.role.toLowerCase() === 'teacher') {
       filteredClasses = allClasses.filter(c => c.teacher_id === req.user.id);
     } else {
       // Students can only see their enrolled classes
@@ -61,12 +61,12 @@ router.get('/:id', authenticateToken, (req, res) => {
     }
 
     // Check permissions
-    if (req.user.role === 'STUDENT') {
+    if (req.user.role.toLowerCase() === 'student') {
       const enrollment = db.enrollments.find(e => e.user_id === req.user.id && e.class_id === classData.id);
       if (!enrollment) {
         return res.status(403).json({ message: 'Access denied' });
       }
-    } else if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    } else if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -88,7 +88,7 @@ router.put('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
     }
 
     // Check if teacher can modify
-    if (req.user.role === 'TEACHER' && classData.teacher_id !== req.user.id) {
+    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -96,7 +96,7 @@ router.put('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
     if (name !== undefined) updates.name = name;
     if (grade !== undefined) updates.grade = grade;
     if (room !== undefined) updates.room = room;
-    if (teacher_id !== undefined && req.user.role === 'ADMIN') updates.teacher_id = teacher_id;
+    if (teacher_id !== undefined && req.user.role.toLowerCase() === 'admin') updates.teacher_id = teacher_id;
     if (policy_id !== undefined) updates.policy_id = policy_id;
 
     const updatedClass = db.classes.update(parseInt(req.params.id), updates);
@@ -107,10 +107,7 @@ router.put('/:id', authenticateToken, isTeacherOrAdmin, (req, res) => {
 });
 
 // Delete a class (ADMIN only)
-router.delete('/:id', authenticateToken, (req, res, next) => {
-  const { isAdmin } = require('../middleware/rbac');
-  isAdmin(req, res, next);
-}, (req, res) => {
+router.delete('/:id', authenticateToken, isAdmin, (req, res) => {
   try {
     const deleted = db.classes.delete(parseInt(req.params.id));
     
