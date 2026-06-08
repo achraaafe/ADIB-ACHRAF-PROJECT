@@ -1,4 +1,4 @@
-import api from './auth.service'
+import api from '../utils/axios'
 
 export const timetablesService = {
   // Get all timetables
@@ -39,7 +39,7 @@ export const timetablesService = {
 
   // Get active policy for class based on current time
   getActivePolicy: async (classId) => {
-    const response = await api.get(`/timetables/class/${classId}/active-policy`)
+    const response = await api.get(`/timetables/active/${classId}`)
     return response.data
   },
 }

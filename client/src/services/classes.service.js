@@ -1,4 +1,4 @@
-import api from './auth.service'
+import api from '../utils/axios'
 
 export const classesService = {
   // Get all classes
@@ -15,7 +15,7 @@ export const classesService = {
 
   // Get classes by role (teacher's classes)
   getClassesByRole: async () => {
-    const response = await api.get('/classes/my-classes')
+    const response = await api.get('/classes')
     return response.data
   },
 

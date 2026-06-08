@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "class_id": 1,
+    "day_of_week": "Monday",
+    "start_time": "21:08",
+    "end_time": "23:05",
+    "policy_id": 1,
+    "subject": "",
+    "created_at": "2026-06-06T22:38:10.447Z",
+    "id": 1
+  },
+  {
+    "class_id": 1,
+    "day_of_week": "Tuesday",
+    "start_time": "16:54",
+    "end_time": "18:32",
+    "policy_id": null,
+    "subject": "",
+    "created_at": "2026-06-07T18:47:46.974Z",
+    "id": 2
+  }
+]

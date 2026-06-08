@@ -5,14 +5,20 @@ const { authenticateToken, isTeacherOrAdmin } = require('../middleware/rbac');
 
 // Create a new timetable entry (TEACHER or ADMIN only)
 router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
+  console.log('=== POST /api/timetables called ===');
+  console.log('Request body:', req.body);
+  console.log('User from token:', req.user);
+
   const { class_id, day_of_week, start_time, end_time, policy_id, subject } = req.body;
 
   if (!class_id || !day_of_week || !start_time || !end_time) {
+    console.log('Missing required fields');
     return res.status(400).json({ message: 'Class ID, day of week, start time, and end time are required' });
   }
 
   const validDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   if (!validDays.includes(day_of_week)) {
+    console.log('Invalid day of week:', day_of_week);
     return res.status(400).json({ message: 'Invalid day of week' });
   }
 
@@ -20,11 +26,13 @@ router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
     // Check if class exists
     const classData = db.classes.find(c => c.id === class_id);
     if (!classData) {
+      console.log('Class not found:', class_id);
       return res.status(404).json({ message: 'Class not found' });
     }
 
     // Check if teacher can modify this class
     if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
+      console.log('Access denied: teacher not primary teacher of class');
       return res.status(403).json({ message: 'Access denied' });
     }
 
@@ -38,8 +46,10 @@ router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
       created_at: new Date().toISOString()
     });
 
+    console.log('Timetable created successfully:', timetable);
     res.status(201).json(timetable);
   } catch (err) {
+    console.error('Error creating timetable entry:', err);
     return res.status(500).json({ message: 'Error creating timetable entry' });
   }
 });
@@ -88,12 +98,19 @@ router.get('/class/:classId', authenticateToken, (req, res) => {
     }
 
     // Check permissions
-    if (req.user.role.toLowerCase() === 'teacher' && classData.teacher_id !== req.user.id) {
-      return res.status(403).json({ message: 'Access denied' });
+    if (req.user.role.toLowerCase() === 'teacher') {
+      // Teachers can see timetables if they are primary teacher OR enrolled in the class
+      const isPrimaryTeacher = classData.teacher_id == req.user.id;
+      const enrollment = db.enrollments.find(e => e.user_id == req.user.id && e.class_id == classId);
+      
+      if (!isPrimaryTeacher && !enrollment) {
+        console.log('Teacher access denied: not primary teacher and not enrolled');
+        return res.status(403).json({ message: 'Access denied' });
+      }
     }
 
     if (req.user.role.toLowerCase() === 'student') {
-      const enrollment = db.enrollments.find(e => e.user_id === req.user.id && e.class_id === classId);
+      const enrollment = db.enrollments.find(e => e.user_id == req.user.id && e.class_id == classId);
       if (!enrollment) {
         return res.status(403).json({ message: 'Access denied' });
       }

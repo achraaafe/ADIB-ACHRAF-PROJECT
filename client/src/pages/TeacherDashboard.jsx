@@ -3,18 +3,50 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
 import { useNotification } from '../hooks/useNotification'
-import { Users, Clock, Shield, Globe, CheckCircle, XCircle, AlertCircle, LogOut, Sun, Moon, Calendar, Settings, MessageSquare } from 'lucide-react'
+import { Users, Clock, Shield, Globe, CheckCircle, XCircle, AlertCircle, LogOut, Sun, Moon, Calendar, Settings, MessageSquare, User } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import Modal from '../components/ui/Modal'
 import AnimatedBackground from '../components/animations/AnimatedBackground'
 import { useAuthStore } from '../store/auth.store'
-import { useMyRequests, useApproveRequest, useRejectRequest } from '../hooks/useRequests'
+import { usePendingRequests, useApproveRequest, useRejectRequest } from '../hooks/useRequests'
 import { useMyClasses } from '../hooks/useClasses'
-import { useActivePolicy } from '../hooks/useTimetables'
+import { useActivePolicy, useClassTimetables } from '../hooks/useTimetables'
 import { websocketService } from '../services/websocket.service'
 import { TableSkeleton } from '../components/ui/LoadingSkeleton'
+
+function TeacherTimetableDisplay({ classId }) {
+  const { data: classTimetables = [], isLoading: timetablesLoading } = useClassTimetables(classId)
+  
+  console.log('TeacherTimetableDisplay:', { classId, timetables: classTimetables.length, isLoading: timetablesLoading })
+  
+  if (!classId) return null
+  
+  if (timetablesLoading) {
+    return <div style={{ marginTop: '12px', padding: '12px', background: '#0f0f11', borderRadius: '8px', border: '1px solid #32333a', color: '#9a9894' }}>Chargement...</div>
+  }
+  
+  if (classTimetables.length === 0) {
+    return <div style={{ marginTop: '12px', padding: '12px', background: '#0f0f11', borderRadius: '8px', border: '1px solid #32333a', color: '#9a9894' }}>Aucun emploi du temps défini</div>
+  }
+  
+  return (
+    <div style={{ marginTop: '12px', padding: '12px', background: '#0f0f11', borderRadius: '8px', border: '1px solid #32333a' }}>
+      <div style={{ fontSize: '14px', fontWeight: 600, color: '#f0efed', marginBottom: '8px' }}>
+        Emploi du temps:
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        {classTimetables.map((timetable) => (
+          <div key={timetable.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', background: '#1d1e22', borderRadius: '6px' }}>
+            <Badge variant="warning">{timetable.day_of_week}</Badge>
+            <span style={{ color: '#f0efed', fontSize: '13px' }}>{timetable.start_time} - {timetable.end_time}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 function TeacherDashboard() {
   const user = useAuthStore((state) => state.user)
@@ -26,10 +58,11 @@ function TeacherDashboard() {
   const [activePolicies, setActivePolicies] = useState({})
   const [selectedClass, setSelectedClass] = useState(null)
   const [overrideDialog, setOverrideDialog] = useState({ open: false, classId: null, policyId: null })
+  const [timetableDialog, setTimetableDialog] = useState({ open: false })
 
   // Use React Query hooks for data fetching
   const { data: classes = [], isLoading: classesLoading, refetch: refetchClasses } = useMyClasses()
-  const { data: requests = [], isLoading: requestsLoading, refetch: refetchRequests } = useMyRequests()
+  const { data: requests = [], isLoading: requestsLoading, refetch: refetchRequests } = usePendingRequests()
   const approveRequest = useApproveRequest()
   const rejectRequest = useRejectRequest()
 
@@ -216,8 +249,7 @@ function TeacherDashboard() {
           {[
             { id: 'classes', icon: Users, label: 'Mes classes' },
             { id: 'requests', icon: Shield, label: 'Demandes d\'accès' },
-            { id: 'chat-global', icon: MessageSquare, label: 'Chat global', action: () => navigate('/chat/global') },
-            { id: 'chat-teachers', icon: MessageSquare, label: 'Chat enseignants', action: () => navigate('/chat/teachers') },
+            { id: 'profile', icon: User, label: 'Profil', action: () => navigate('/profile') },
           ].map((tab) => (
             <motion.button
               key={tab.id}
@@ -341,13 +373,13 @@ function TeacherDashboard() {
 
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <button
-                              onClick={() => setSelectedClass(classData)}
+                              onClick={() => setSelectedClass(selectedClass?.id === classData.id ? null : classData)}
                               style={{
                                 padding: '8px 12px',
-                                background: '#1d1e22',
-                                border: '1px solid #32333a',
+                                background: selectedClass?.id === classData.id ? '#f97316' : '#1d1e22',
+                                border: selectedClass?.id === classData.id ? '1px solid #f97316' : '1px solid #32333a',
                                 borderRadius: '8px',
-                                color: '#9a9894',
+                                color: selectedClass?.id === classData.id ? '#fff' : '#9a9894',
                                 fontSize: '12px',
                                 fontWeight: 500,
                                 cursor: 'pointer',
@@ -361,6 +393,7 @@ function TeacherDashboard() {
                               Voir l'emploi du temps
                             </button>
                           </div>
+                          <TeacherTimetableDisplay classId={selectedClass?.id === classData.id ? classData.id : null} />
                         </motion.div>
                       ))}
                     </div>
@@ -449,6 +482,7 @@ function TeacherDashboard() {
               </Card>
             </motion.div>
           )}
+
         </AnimatePresence>
 
         {/* Policy Override Dialog */}

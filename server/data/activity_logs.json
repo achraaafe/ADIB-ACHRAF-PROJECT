@@ -762,5 +762,2817 @@
     },
     "created_at": "2026-05-25T02:24:32.902Z",
     "id": 71
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:21.777Z",
+    "id": 72
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:22.446Z",
+    "id": 73
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:22.606Z",
+    "id": 74
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:22.811Z",
+    "id": 75
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:22.886Z",
+    "id": 76
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 2,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:23.454Z",
+    "id": 77
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:23.466Z",
+    "id": 78
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:23.621Z",
+    "id": 79
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:23.886Z",
+    "id": 80
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:23.901Z",
+    "id": 81
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:24.071Z",
+    "id": 82
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:24.254Z",
+    "id": 83
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 2,
+      "target_user_id": 1,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T15:52:24.470Z",
+    "id": 84
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:24.903Z",
+    "id": 85
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:25.078Z",
+    "id": 86
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 3,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:25.273Z",
+    "id": 87
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:52.633Z",
+    "id": 88
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:52.791Z",
+    "id": 89
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:53.035Z",
+    "id": 90
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:53.127Z",
+    "id": 91
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:53.644Z",
+    "id": 92
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:53.802Z",
+    "id": 93
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:54.103Z",
+    "id": 94
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T15:52:54.153Z",
+    "id": 95
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Friday",
+      "time": "17:47"
+    },
+    "created_at": "2026-06-05T16:47:13.639Z",
+    "id": 96
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:03.577Z",
+    "id": 97
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:04.214Z",
+    "id": 98
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:04.383Z",
+    "id": 99
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:04.633Z",
+    "id": 100
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:21:04.814Z",
+    "id": 101
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:21:04.997Z",
+    "id": 102
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:05.232Z",
+    "id": 103
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:21:05.392Z",
+    "id": 104
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:21:05.833Z",
+    "id": 105
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:21:06.012Z",
+    "id": 106
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:30.046Z",
+    "id": 107
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:30.548Z",
+    "id": 108
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:30.708Z",
+    "id": 109
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:30.932Z",
+    "id": 110
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.092Z",
+    "id": 111
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.099Z",
+    "id": 112
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:23:31.452Z",
+    "id": 113
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.564Z",
+    "id": 114
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:23:31.716Z",
+    "id": 115
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.785Z",
+    "id": 116
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.869Z",
+    "id": 117
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:31.954Z",
+    "id": 118
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:32.101Z",
+    "id": 119
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:23:32.122Z",
+    "id": 120
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:23:32.464Z",
+    "id": 121
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:39:19.883Z",
+    "id": 122
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:39:19.959Z",
+    "id": 123
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:39:20.012Z",
+    "id": 124
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:02.116Z",
+    "id": 125
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:02.730Z",
+    "id": 126
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:02.898Z",
+    "id": 127
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:03.080Z",
+    "id": 128
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:03.134Z",
+    "id": 129
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:03.257Z",
+    "id": 130
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:03.746Z",
+    "id": 131
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:03.916Z",
+    "id": 132
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:03.961Z",
+    "id": 133
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:04.097Z",
+    "id": 134
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:04.144Z",
+    "id": 135
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:04.277Z",
+    "id": 136
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:04.306Z",
+    "id": 137
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:04.912Z",
+    "id": 138
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:04.976Z",
+    "id": 139
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:05.098Z",
+    "id": 140
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:05.156Z",
+    "id": 141
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:05.273Z",
+    "id": 142
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:05.316Z",
+    "id": 143
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:05.441Z",
+    "id": 144
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:05.658Z",
+    "id": 145
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:05.926Z",
+    "id": 146
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:06.111Z",
+    "id": 147
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:06.282Z",
+    "id": 148
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:06.452Z",
+    "id": 149
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:06.678Z",
+    "id": 150
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:07.829Z",
+    "id": 151
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:08.840Z",
+    "id": 152
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:08.868Z",
+    "id": 153
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:09.240Z",
+    "id": 154
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:09.856Z",
+    "id": 155
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:10.253Z",
+    "id": 156
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:16.972Z",
+    "id": 157
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:17.602Z",
+    "id": 158
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:17.840Z",
+    "id": 159
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:17.984Z",
+    "id": 160
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:18.614Z",
+    "id": 161
+  },
+  {
+    "user_id": 2,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/"
+    },
+    "created_at": "2026-06-05T17:40:18.856Z",
+    "id": 162
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:22.850Z",
+    "id": 163
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:23.042Z",
+    "id": 164
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:23.202Z",
+    "id": 165
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:23.345Z",
+    "id": 166
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:23.869Z",
+    "id": 167
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:24.057Z",
+    "id": 168
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:24.219Z",
+    "id": 169
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:31.493Z",
+    "id": 170
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:38.651Z",
+    "id": 171
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:38.825Z",
+    "id": 172
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:39.667Z",
+    "id": 173
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:42.540Z",
+    "id": 174
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:48.956Z",
+    "id": 175
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:49.104Z",
+    "id": 176
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:40:49.247Z",
+    "id": 177
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:41:53.374Z",
+    "id": 178
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:41:53.413Z",
+    "id": 179
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 1,
+      "target_user_id": 2,
+      "website_url": "https://www.youtube.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T17:41:53.420Z",
+    "id": 180
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Friday",
+      "time": "21:30"
+    },
+    "created_at": "2026-06-05T20:30:13.181Z",
+    "id": 181
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Friday",
+      "time": "21:39"
+    },
+    "created_at": "2026-06-05T20:39:58.723Z",
+    "id": 182
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-05T21:33:46.359Z",
+    "id": 183
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 50,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-05T21:33:49.824Z",
+    "id": 184
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 50,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-05T21:33:59.478Z",
+    "id": 185
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-05T22:11:19.725Z",
+    "id": 186
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 51,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-05T22:11:35.869Z",
+    "id": 187
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "16:30"
+    },
+    "created_at": "2026-06-06T15:30:39.325Z",
+    "id": 188
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-06T15:33:22.065Z",
+    "id": 189
+  },
+  {
+    "user_id": 2,
+    "action": "request_approved",
+    "details": {
+      "request_id": 52,
+      "target_user_id": 2,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-06T15:33:28.517Z",
+    "id": 190
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "16:40"
+    },
+    "created_at": "2026-06-06T15:40:39.404Z",
+    "id": 191
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "16:56"
+    },
+    "created_at": "2026-06-06T15:56:45.171Z",
+    "id": 192
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "16:56"
+    },
+    "created_at": "2026-06-06T15:56:45.171Z",
+    "id": 193
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://gemini.google.com/?hl=fr",
+      "duration": 20
+    },
+    "created_at": "2026-06-06T16:07:29.939Z",
+    "id": 194
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 53,
+      "target_user_id": 2,
+      "website_url": "https://gemini.google.com/?hl=fr",
+      "duration": 30
+    },
+    "created_at": "2026-06-06T16:07:48.227Z",
+    "id": 195
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "old_policy_id": null,
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:20"
+    },
+    "created_at": "2026-06-06T16:20:45.346Z",
+    "id": 196
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "old_policy_id": null,
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:20"
+    },
+    "created_at": "2026-06-06T16:20:45.346Z",
+    "id": 197
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:34"
+    },
+    "created_at": "2026-06-06T16:34:03.229Z",
+    "id": 198
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:34"
+    },
+    "created_at": "2026-06-06T16:34:03.229Z",
+    "id": 199
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:51"
+    },
+    "created_at": "2026-06-06T16:51:13.346Z",
+    "id": 200
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "17:51"
+    },
+    "created_at": "2026-06-06T16:51:13.346Z",
+    "id": 201
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "20:06"
+    },
+    "created_at": "2026-06-06T19:06:06.406Z",
+    "id": 202
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Saturday",
+      "time": "20:06"
+    },
+    "created_at": "2026-06-06T19:06:06.406Z",
+    "id": 203
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "22:01"
+    },
+    "created_at": "2026-06-06T21:01:07.241Z",
+    "id": 204
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Saturday",
+      "time": "22:01"
+    },
+    "created_at": "2026-06-06T21:01:07.241Z",
+    "id": 205
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "14:11"
+    },
+    "created_at": "2026-06-07T13:11:56.120Z",
+    "id": 206
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "14:11"
+    },
+    "created_at": "2026-06-07T13:11:56.120Z",
+    "id": 207
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "14:11"
+    },
+    "created_at": "2026-06-07T13:11:56.120Z",
+    "id": 208
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "14:11"
+    },
+    "created_at": "2026-06-07T13:11:56.120Z",
+    "id": 209
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "18:48"
+    },
+    "created_at": "2026-06-07T17:48:00.823Z",
+    "id": 210
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "18:48"
+    },
+    "created_at": "2026-06-07T17:48:00.823Z",
+    "id": 211
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "18:48"
+    },
+    "created_at": "2026-06-07T17:48:00.823Z",
+    "id": 212
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "18:48"
+    },
+    "created_at": "2026-06-07T17:48:00.823Z",
+    "id": 213
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "20:19"
+    },
+    "created_at": "2026-06-07T19:19:12.334Z",
+    "id": 214
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "20:19"
+    },
+    "created_at": "2026-06-07T19:19:12.334Z",
+    "id": 215
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "20:19"
+    },
+    "created_at": "2026-06-07T19:19:12.334Z",
+    "id": 216
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "20:19"
+    },
+    "created_at": "2026-06-07T19:19:12.334Z",
+    "id": 217
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "20:51"
+    },
+    "created_at": "2026-06-07T19:51:03.532Z",
+    "id": 218
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "20:51"
+    },
+    "created_at": "2026-06-07T19:51:03.532Z",
+    "id": 219
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "20:51"
+    },
+    "created_at": "2026-06-07T19:51:03.532Z",
+    "id": 220
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "20:51"
+    },
+    "created_at": "2026-06-07T19:51:03.532Z",
+    "id": 221
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "21:38"
+    },
+    "created_at": "2026-06-07T20:38:23.096Z",
+    "id": 222
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "21:38"
+    },
+    "created_at": "2026-06-07T20:38:23.096Z",
+    "id": 223
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "21:38"
+    },
+    "created_at": "2026-06-07T20:38:23.096Z",
+    "id": 224
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "21:38"
+    },
+    "created_at": "2026-06-07T20:38:23.096Z",
+    "id": 225
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-07T22:10:35.728Z",
+    "id": 226
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 54,
+      "target_user_id": 2,
+      "website_url": "https://chatgpt.com/",
+      "duration": 20
+    },
+    "created_at": "2026-06-07T22:10:44.186Z",
+    "id": 227
+  },
+  {
+    "user_id": 3,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 54,
+      "target_user_id": 2,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-07T22:10:50.657Z",
+    "id": 228
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://claude.ai/chat/2515c6ad-ed66-4f07-bac5-f53ba4ff0c44",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T22:13:50.712Z",
+    "id": 229
+  },
+  {
+    "user_id": 3,
+    "action": "request_approved",
+    "details": {
+      "request_id": 55,
+      "target_user_id": 2,
+      "website_url": "https://claude.ai/chat/2515c6ad-ed66-4f07-bac5-f53ba4ff0c44",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T22:14:07.672Z",
+    "id": 230
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:32"
+    },
+    "created_at": "2026-06-07T22:32:59.006Z",
+    "id": 231
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:32"
+    },
+    "created_at": "2026-06-07T22:32:59.006Z",
+    "id": 232
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:32"
+    },
+    "created_at": "2026-06-07T22:32:59.006Z",
+    "id": 233
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:32"
+    },
+    "created_at": "2026-06-07T22:32:59.006Z",
+    "id": 234
+  },
+  {
+    "user_id": 2,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-07T22:33:33.273Z",
+    "id": 235
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 56,
+      "target_user_id": 2,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T22:33:37.786Z",
+    "id": 236
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:43"
+    },
+    "created_at": "2026-06-07T22:43:01.635Z",
+    "id": 237
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:43"
+    },
+    "created_at": "2026-06-07T22:43:01.635Z",
+    "id": 238
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:43"
+    },
+    "created_at": "2026-06-07T22:43:01.635Z",
+    "id": 239
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:43"
+    },
+    "created_at": "2026-06-07T22:43:01.635Z",
+    "id": 240
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-07T22:45:07.289Z",
+    "id": 241
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 57,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T22:45:11.134Z",
+    "id": 242
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:55"
+    },
+    "created_at": "2026-06-07T22:55:50.842Z",
+    "id": 243
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Sunday",
+      "time": "23:55"
+    },
+    "created_at": "2026-06-07T22:55:50.842Z",
+    "id": 244
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:55"
+    },
+    "created_at": "2026-06-07T22:55:50.842Z",
+    "id": 245
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Sunday",
+      "time": "23:55"
+    },
+    "created_at": "2026-06-07T22:55:50.842Z",
+    "id": 246
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-07T23:20:14.086Z",
+    "id": 247
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 58,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T23:20:18.396Z",
+    "id": 248
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "00:25"
+    },
+    "created_at": "2026-06-07T23:25:48.310Z",
+    "id": 249
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "00:25"
+    },
+    "created_at": "2026-06-07T23:25:48.310Z",
+    "id": 250
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "00:25"
+    },
+    "created_at": "2026-06-07T23:25:48.310Z",
+    "id": 251
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "00:25"
+    },
+    "created_at": "2026-06-07T23:25:48.310Z",
+    "id": 252
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-07T23:26:04.372Z",
+    "id": 253
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 59,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T23:26:08.442Z",
+    "id": 254
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "Sessions actives",
+      "duration": 6
+    },
+    "created_at": "2026-06-07T23:41:54.916Z",
+    "id": 255
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 60,
+      "target_user_id": 1,
+      "website_url": "Sessions actives",
+      "duration": 30
+    },
+    "created_at": "2026-06-07T23:41:57.710Z",
+    "id": 256
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T00:00:20.176Z",
+    "id": 257
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 61,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T00:00:23.230Z",
+    "id": 258
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 61,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T00:00:40.505Z",
+    "id": 259
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T00:33:00.593Z",
+    "id": 260
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 62,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T00:33:04.337Z",
+    "id": 261
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:00"
+    },
+    "created_at": "2026-06-08T01:00:20.221Z",
+    "id": 262
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:00"
+    },
+    "created_at": "2026-06-08T01:00:20.221Z",
+    "id": 263
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:00"
+    },
+    "created_at": "2026-06-08T01:00:20.221Z",
+    "id": 264
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:00"
+    },
+    "created_at": "2026-06-08T01:00:20.221Z",
+    "id": 265
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 121,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:00:31.056Z",
+    "id": 266
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T01:00:48.407Z",
+    "id": 267
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 63,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:00:51.167Z",
+    "id": 268
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 121,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:01:05.112Z",
+    "id": 269
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T01:16:26.992Z",
+    "id": 270
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 1
+    },
+    "created_at": "2026-06-08T01:16:52.156Z",
+    "id": 271
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 65,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:17:11.735Z",
+    "id": 272
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 64,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:17:12.550Z",
+    "id": 273
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T01:17:32.551Z",
+    "id": 274
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 66,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:17:36.120Z",
+    "id": 275
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:27"
+    },
+    "created_at": "2026-06-08T01:27:32.518Z",
+    "id": 276
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:27"
+    },
+    "created_at": "2026-06-08T01:27:32.518Z",
+    "id": 277
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:27"
+    },
+    "created_at": "2026-06-08T01:27:32.518Z",
+    "id": 278
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:27"
+    },
+    "created_at": "2026-06-08T01:27:32.518Z",
+    "id": 279
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T01:28:16.596Z",
+    "id": 280
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 67,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:28:20.560Z",
+    "id": 281
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 12
+    },
+    "created_at": "2026-06-08T01:28:49.699Z",
+    "id": 282
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:31"
+    },
+    "created_at": "2026-06-08T01:31:09.631Z",
+    "id": 283
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:31"
+    },
+    "created_at": "2026-06-08T01:31:09.631Z",
+    "id": 284
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:31"
+    },
+    "created_at": "2026-06-08T01:31:09.631Z",
+    "id": 285
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:31"
+    },
+    "created_at": "2026-06-08T01:31:09.631Z",
+    "id": 286
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 12
+    },
+    "created_at": "2026-06-08T01:31:38.473Z",
+    "id": 287
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 69,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:32:46.971Z",
+    "id": 288
+  },
+  {
+    "user_id": 1,
+    "action": "request_rejected",
+    "details": {
+      "request_id": 68,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:32:47.793Z",
+    "id": 289
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 122,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:33:04.942Z",
+    "id": 290
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 121,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:33:06.979Z",
+    "id": 291
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 123,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:33:08.963Z",
+    "id": 292
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T01:38:28.729Z",
+    "id": 293
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 70,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:38:33.289Z",
+    "id": 294
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:39"
+    },
+    "created_at": "2026-06-08T01:39:27.823Z",
+    "id": 295
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:39"
+    },
+    "created_at": "2026-06-08T01:39:27.823Z",
+    "id": 296
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:39"
+    },
+    "created_at": "2026-06-08T01:39:27.823Z",
+    "id": 297
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:39"
+    },
+    "created_at": "2026-06-08T01:39:27.823Z",
+    "id": 298
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 4
+    },
+    "created_at": "2026-06-08T01:42:34.598Z",
+    "id": 299
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 71,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:42:37.035Z",
+    "id": 300
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:44"
+    },
+    "created_at": "2026-06-08T01:44:01.411Z",
+    "id": 301
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:44"
+    },
+    "created_at": "2026-06-08T01:44:01.411Z",
+    "id": 302
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:44"
+    },
+    "created_at": "2026-06-08T01:44:01.411Z",
+    "id": 303
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:44"
+    },
+    "created_at": "2026-06-08T01:44:01.411Z",
+    "id": 304
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:45"
+    },
+    "created_at": "2026-06-08T01:45:15.540Z",
+    "id": 305
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "02:45"
+    },
+    "created_at": "2026-06-08T01:45:15.540Z",
+    "id": 306
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:45"
+    },
+    "created_at": "2026-06-08T01:45:15.540Z",
+    "id": 307
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "02:45"
+    },
+    "created_at": "2026-06-08T01:45:15.540Z",
+    "id": 308
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 3
+    },
+    "created_at": "2026-06-08T01:45:32.379Z",
+    "id": 309
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 72,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 30
+    },
+    "created_at": "2026-06-08T01:45:35.755Z",
+    "id": 310
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 123,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:45:47.203Z",
+    "id": 311
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 121,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:45:49.185Z",
+    "id": 312
+  },
+  {
+    "user_id": 1,
+    "action": "session_terminated",
+    "details": {
+      "session_id": 122,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/"
+    },
+    "created_at": "2026-06-08T01:45:50.890Z",
+    "id": 313
+  },
+  {
+    "class_id": 1,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "16:16"
+    },
+    "created_at": "2026-06-08T15:16:51.621Z",
+    "id": 314
+  },
+  {
+    "class_id": 2,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": 1,
+      "day": "Monday",
+      "time": "16:16"
+    },
+    "created_at": "2026-06-08T15:16:51.621Z",
+    "id": 315
+  },
+  {
+    "class_id": 3,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "16:16"
+    },
+    "created_at": "2026-06-08T15:16:51.621Z",
+    "id": 316
+  },
+  {
+    "class_id": 4,
+    "action": "policy_changed",
+    "details": {
+      "new_policy_id": null,
+      "day": "Monday",
+      "time": "16:16"
+    },
+    "created_at": "2026-06-08T15:16:51.621Z",
+    "id": 317
+  },
+  {
+    "user_id": 1,
+    "action": "request_created",
+    "details": {
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T15:17:43.750Z",
+    "id": 318
+  },
+  {
+    "user_id": 1,
+    "action": "request_approved",
+    "details": {
+      "request_id": 73,
+      "target_user_id": 1,
+      "website_url": "https://chatgpt.com/",
+      "duration": 6
+    },
+    "created_at": "2026-06-08T15:17:48.456Z",
+    "id": 319
   }
 ]

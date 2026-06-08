@@ -13,10 +13,20 @@
     "username": "qwerty",
     "email": "achraf103.casa@gmail.com",
     "password": "$2a$10$WzFtQ2DgtlVeeZ.iBUfjVOMYf01Sr4rMPjds/Qi/OipelCBrVt/XG",
-    "role": "USER",
+    "role": "STUDENT",
     "id": 2,
     "created_at": "2026-05-15T22:59:31.171Z",
     "full_name": "",
     "updated_at": "2026-05-25T02:23:34.031Z"
+  },
+  {
+    "username": "achraf",
+    "email": "achraf@gmail.com",
+    "password": "$2a$10$ur35yptf8nyKZtWJawk6DuVv2xKuppzmwH5kXvetcPRmMH/0Sd/.C",
+    "role": "TEACHER",
+    "full_name": "achraf",
+    "created_at": "2026-06-06T19:06:43.307Z",
+    "updated_at": "2026-06-06T19:08:32.702Z",
+    "id": 3
   }
 ]

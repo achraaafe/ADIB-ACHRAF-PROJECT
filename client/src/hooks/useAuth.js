@@ -48,8 +48,12 @@ export const useCurrentUser = () => {
     queryFn: () => authService.getProfile(),
     enabled: isAuthenticated,
     onSuccess: (data) => {
+      console.log('useCurrentUser onSuccess:', data);
       setUser(data)
     },
+    onError: (error) => {
+      console.error('useCurrentUser error:', error);
+    }
   })
 }
 

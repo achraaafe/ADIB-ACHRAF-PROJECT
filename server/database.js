@@ -17,6 +17,8 @@ const CLASSES_FILE = path.join(DATA_DIR, 'classes.json');
 const ENROLLMENTS_FILE = path.join(DATA_DIR, 'enrollments.json');
 const TIMETABLES_FILE = path.join(DATA_DIR, 'timetables.json');
 const POLICIES_FILE = path.join(DATA_DIR, 'policies.json');
+const CHATS_FILE = path.join(DATA_DIR, 'chats.json');
+const SYSTEM_LOGS_FILE = path.join(DATA_DIR, 'system_logs.json');
 
 // Initialize database files if they don't exist
 const initializeFile = (filePath, defaultData = []) => {
@@ -33,6 +35,8 @@ initializeFile(CLASSES_FILE);
 initializeFile(ENROLLMENTS_FILE);
 initializeFile(TIMETABLES_FILE);
 initializeFile(POLICIES_FILE);
+initializeFile(CHATS_FILE);
+initializeFile(SYSTEM_LOGS_FILE);
 
 // Generic CRUD operations
 const createTable = (filePath) => ({
@@ -119,6 +123,8 @@ const classes = createTable(CLASSES_FILE);
 const enrollments = createTable(ENROLLMENTS_FILE);
 const timetables = createTable(TIMETABLES_FILE);
 const policies = createTable(POLICIES_FILE);
+const chats = createTable(CHATS_FILE);
+const systemLogs = createTable(SYSTEM_LOGS_FILE);
 
 // Initialize default admin user
 const initializeAdmin = () => {
@@ -152,5 +158,7 @@ module.exports = {
   classes,
   enrollments,
   timetables,
-  policies
+  policies,
+  chats,
+  systemLogs
 };

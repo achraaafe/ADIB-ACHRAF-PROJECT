@@ -1,4 +1,4 @@
-import api from './auth.service'
+import api from '../utils/axios'
 
 export const usersService = {
   // Get all users

@@ -161,6 +161,77 @@ router.get('/verify', (req, res) => {
   }
 });
 
+// Get profile route
+router.get('/profile', (req, res) => {
+  try {
+    const token = req.headers.authorization?.replace('Bearer ', '');
+
+    if (!token) {
+      return res.status(401).json({ message: 'No token provided' });
+    }
+
+    const decoded = jwt.verify(token, JWT_SECRET) as any;
+    
+    // Find user by ID from token
+    const user = users.find(u => u.id === decoded.id);
+    
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.status(200).json({
+      id: user.id,
+      username: user.username,
+      role: user.role,
+      email: user.email,
+      full_name: user.fullName,
+      created_at: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid token' });
+  }
+});
+
+// Update profile route
+router.put('/profile', (req, res) => {
+  try {
+    const token = req.headers.authorization?.replace('Bearer ', '');
+
+    if (!token) {
+      return res.status(401).json({ message: 'No token provided' });
+    }
+
+    const decoded = jwt.verify(token, JWT_SECRET) as any;
+    const { full_name, email } = req.body;
+    
+    // Find user by ID from token
+    const userIndex = users.findIndex(u => u.id === decoded.id);
+    
+    if (userIndex === -1) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    // Update user
+    if (full_name) {
+      users[userIndex].fullName = full_name;
+    }
+    if (email) {
+      users[userIndex].email = email;
+    }
+
+    res.status(200).json({
+      id: users[userIndex].id,
+      username: users[userIndex].username,
+      role: users[userIndex].role,
+      email: users[userIndex].email,
+      full_name: users[userIndex].fullName,
+      created_at: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid token' });
+  }
+});
+
 // MFA routes (not implemented in development)
 router.post('/mfa/setup', (req, res) => {
   res.status(501).json({ message: 'MFA not implemented in development mode' });

@@ -8,7 +8,10 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "migrate": "node dist/database/migrate.js",
-    "seed": "node dist/database/seed.js"
+    "seed": "node dist/database/seed.js",
+    "test": "tsx run-tests.ts",
+    "test:api": "tsx tests/api.test.ts",
+    "monitor": "tsx monitor.ts"
   },
   "dependencies": {
     "@types/multer": "^2.1.0",

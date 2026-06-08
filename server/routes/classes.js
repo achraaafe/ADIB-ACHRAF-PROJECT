@@ -29,25 +29,101 @@ router.post('/', authenticateToken, isTeacherOrAdmin, (req, res) => {
 
 // Get all classes
 router.get('/', authenticateToken, (req, res) => {
+  console.log('=== GET /api/classes called ===');
+  console.log('User:', req.user);
+
   try {
     const allClasses = db.classes.getAll();
-    
+    console.log('All classes:', allClasses.length);
+
     // Filter based on user role
     let filteredClasses;
     if (req.user.role.toLowerCase() === 'admin') {
       filteredClasses = allClasses;
+      console.log('Admin: returning all classes');
     } else if (req.user.role.toLowerCase() === 'teacher') {
-      filteredClasses = allClasses.filter(c => c.teacher_id === req.user.id);
+      // Teachers see classes where they are primary teacher OR enrolled
+      const primaryClasses = allClasses.filter(c => c.teacher_id === req.user.id);
+      console.log('Primary classes:', primaryClasses.length, primaryClasses.map(c => ({ id: c.id, name: c.name })));
+
+      const enrollments = db.enrollments.filter(e => e.user_id == req.user.id);
+      console.log('Enrollments:', enrollments.length, enrollments.map(e => ({ id: e.id, class_id: e.class_id })));
+
+      const enrolledClassIds = enrollments.map(e => e.class_id);
+      const enrolledClasses = allClasses.filter(c => enrolledClassIds.includes(c.id));
+      console.log('Enrolled classes:', enrolledClasses.length, enrolledClasses.map(c => ({ id: c.id, name: c.name })));
+
+      // Combine and remove duplicates
+      const allTeacherClasses = [...primaryClasses];
+      enrolledClasses.forEach(c => {
+        if (!allTeacherClasses.find(pc => pc.id === c.id)) {
+          allTeacherClasses.push(c);
+        }
+      });
+      filteredClasses = allTeacherClasses;
+      console.log('Total teacher classes:', filteredClasses.length, filteredClasses.map(c => ({ id: c.id, name: c.name })));
     } else {
       // Students can only see their enrolled classes
-      const enrollments = db.enrollments.filter(e => e.user_id === req.user.id);
+      const enrollments = db.enrollments.filter(e => e.user_id == req.user.id);
       const classIds = enrollments.map(e => e.class_id);
       filteredClasses = allClasses.filter(c => classIds.includes(c.id));
+      console.log('Student: returning enrolled classes:', filteredClasses.length);
     }
 
     res.json(filteredClasses);
   } catch (err) {
+    console.error('Error fetching classes:', err);
     return res.status(500).json({ message: 'Error fetching classes' });
+  }
+});
+
+// Get my classes (for teachers: includes both primary classes and enrolled classes)
+router.get('/my-classes', authenticateToken, (req, res) => {
+  console.log('=== GET /api/classes/my-classes called ===');
+  console.log('User:', req.user);
+
+  try {
+    const allClasses = db.classes.getAll();
+    console.log('All classes:', allClasses.length);
+
+    // Filter based on user role
+    let filteredClasses;
+    if (req.user.role.toLowerCase() === 'admin') {
+      filteredClasses = allClasses;
+      console.log('Admin: returning all classes');
+    } else if (req.user.role.toLowerCase() === 'teacher') {
+      // Teachers see classes where they are primary teacher OR enrolled
+      const primaryClasses = allClasses.filter(c => c.teacher_id === req.user.id);
+      console.log('Primary classes:', primaryClasses.length, primaryClasses.map(c => ({ id: c.id, name: c.name })));
+
+      const enrollments = db.enrollments.filter(e => e.user_id == req.user.id);
+      console.log('Enrollments:', enrollments.length, enrollments.map(e => ({ id: e.id, class_id: e.class_id })));
+
+      const enrolledClassIds = enrollments.map(e => e.class_id);
+      const enrolledClasses = allClasses.filter(c => enrolledClassIds.includes(c.id));
+      console.log('Enrolled classes:', enrolledClasses.length, enrolledClasses.map(c => ({ id: c.id, name: c.name })));
+
+      // Combine and remove duplicates
+      const allTeacherClasses = [...primaryClasses];
+      enrolledClasses.forEach(c => {
+        if (!allTeacherClasses.find(pc => pc.id === c.id)) {
+          allTeacherClasses.push(c);
+        }
+      });
+      filteredClasses = allTeacherClasses;
+      console.log('Total teacher classes:', filteredClasses.length, filteredClasses.map(c => ({ id: c.id, name: c.name })));
+    } else {
+      // Students can only see their enrolled classes
+      const enrollments = db.enrollments.filter(e => e.user_id == req.user.id);
+      const classIds = enrollments.map(e => e.class_id);
+      filteredClasses = allClasses.filter(c => classIds.includes(c.id));
+      console.log('Student: returning enrolled classes:', filteredClasses.length);
+    }
+
+    res.json(filteredClasses);
+  } catch (err) {
+    console.error('Error fetching my classes:', err);
+    return res.status(500).json({ message: 'Error fetching my classes' });
   }
 });
 

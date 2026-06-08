@@ -3,7 +3,10 @@ import { useEffect, lazy, Suspense } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ThemeProvider, useTheme } from './context/ThemeContext'
+import { AppProvider } from './contexts/AppContext'
 import { useAuthStore } from './store/auth.store'
+import ErrorBoundary from './components/ui/ErrorBoundary'
+import ToastContainer from './components/ui/Toast'
 import PageTransition from './components/animations/PageTransition'
 import { PageSkeleton } from './components/ui/LoadingSkeleton'
 import './styles/glassmorphism.css'
@@ -21,10 +24,8 @@ const LiveMonitoring = lazy(() => import('./pages/LiveMonitoring'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Statistics = lazy(() => import('./pages/Statistics'))
 const BlockedPage = lazy(() => import('./pages/BlockedPage'))
-const GlobalChat = lazy(() => import('./pages/GlobalChat'))
-const TeachersChat = lazy(() => import('./pages/TeachersChat'))
-const ClassChat = lazy(() => import('./pages/ClassChat'))
 const RequestAccess = lazy(() => import('./pages/RequestAccess'))
+const Phase3Demo = lazy(() => import('./pages/Phase3Demo'))
 
 const ProtectedRoute = ({ children, requireAdmin = false, requireTeacher = false }) => {
   const user = useAuthStore((state) => state.user)
@@ -58,140 +59,125 @@ function AppContent() {
   }, [isDark])
 
   return (
-    <div className={`min-h-screen ${isDark ? 'dark' : ''}`}>
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/login" element={
-            <PageTransition>
-              <Suspense fallback={<PageSkeleton />}>
-                <Login />
-              </Suspense>
-            </PageTransition>
-          } />
-          <Route path="/register" element={
-            <PageTransition>
-              <Suspense fallback={<PageSkeleton />}>
-                <Register />
-              </Suspense>
-            </PageTransition>
-          } />
-          <Route path="/dashboard" element={
-            <ProtectedRoute>
+    <ErrorBoundary>
+      <div className={`min-h-screen ${isDark ? 'dark' : ''}`}>
+        <ToastContainer />
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/login" element={
               <PageTransition>
                 <Suspense fallback={<PageSkeleton />}>
-                  <UserDashboard />
+                  <Login />
                 </Suspense>
               </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/teacher" element={
-            <ProtectedRoute requireTeacher>
+            } />
+            <Route path="/register" element={
               <PageTransition>
                 <Suspense fallback={<PageSkeleton />}>
-                  <TeacherDashboard />
+                  <Register />
                 </Suspense>
               </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/admin" element={
-            <ProtectedRoute requireAdmin>
+            } />
+            <Route path="/dashboard" element={
+              <ProtectedRoute>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <UserDashboard />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/teacher" element={
+              <ProtectedRoute requireTeacher>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <TeacherDashboard />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin" element={
+              <ProtectedRoute requireAdmin>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <AdminDashboard />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/timetable/:classId" element={
+              <ProtectedRoute requireTeacher>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <TimetableBuilder />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/policy/:classId" element={
+              <ProtectedRoute requireTeacher>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <PolicyAssignment />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/monitoring" element={
+              <ProtectedRoute requireTeacher>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <LiveMonitoring />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/profile" element={
+              <ProtectedRoute>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <Profile />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/statistics" element={
+              <ProtectedRoute requireAdmin>
+                <Suspense fallback={<PageSkeleton />}>
+                  <Statistics />
+                </Suspense>
+              </ProtectedRoute>
+            } />
+            <Route path="/blocked" element={
               <PageTransition>
                 <Suspense fallback={<PageSkeleton />}>
-                  <AdminDashboard />
+                  <BlockedPage />
                 </Suspense>
               </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/timetable/:classId" element={
-            <ProtectedRoute requireTeacher>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <TimetableBuilder />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/policy/:classId" element={
-            <ProtectedRoute requireTeacher>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <PolicyAssignment />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/monitoring" element={
-            <ProtectedRoute requireTeacher>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <LiveMonitoring />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/profile" element={
-            <ProtectedRoute>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <Profile />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/statistics" element={
-            <ProtectedRoute requireAdmin>
-              <Suspense fallback={<PageSkeleton />}>
-                <Statistics />
-              </Suspense>
-            </ProtectedRoute>
-          } />
-          <Route path="/chat/global" element={
-            <ProtectedRoute>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <GlobalChat />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/chat/teachers" element={
-            <ProtectedRoute requireTeacher>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <TeachersChat />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/chat/class/:classId" element={
-            <ProtectedRoute>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <ClassChat />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/blocked" element={
-            <PageTransition>
-              <Suspense fallback={<PageSkeleton />}>
-                <BlockedPage />
-              </Suspense>
-            </PageTransition>
-          } />
-          <Route path="/request-access" element={
-            <ProtectedRoute>
-              <PageTransition>
-                <Suspense fallback={<PageSkeleton />}>
-                  <RequestAccess />
-                </Suspense>
-              </PageTransition>
-            </ProtectedRoute>
-          } />
-          <Route path="/" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </AnimatePresence>
-    </div>
+            } />
+            <Route path="/request-access" element={
+              <ProtectedRoute>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <RequestAccess />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/phase3-demo" element={
+              <ProtectedRoute requireAdmin>
+                <PageTransition>
+                  <Suspense fallback={<PageSkeleton />}>
+                    <Phase3Demo />
+                  </Suspense>
+                </PageTransition>
+              </ProtectedRoute>
+            } />
+            <Route path="/" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AnimatePresence>
+      </div>
+    </ErrorBoundary>
   )
 }
 
@@ -200,7 +186,9 @@ function App() {
     <Router>
       <ThemeProvider>
         <AuthProvider>
-          <AppContent />
+          <AppProvider>
+            <AppContent />
+          </AppProvider>
         </AuthProvider>
       </ThemeProvider>
     </Router>

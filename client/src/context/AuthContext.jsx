@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import axios from 'axios'
+import api from '../utils/axios'
 
 const AuthContext = createContext(null)
 
@@ -10,16 +10,14 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
       // Verify token and get user info
-      axios.get('/api/auth/verify')
+      api.get('/api/auth/verify')
         .then(response => {
           setUser(response.data.user)
         })
         .catch(() => {
           localStorage.removeItem('token')
           setToken(null)
-          delete axios.defaults.headers.common['Authorization']
         })
         .finally(() => {
           setLoading(false)
@@ -30,20 +28,18 @@ export const AuthProvider = ({ children }) => {
   }, [token])
 
   const login = async (username, password) => {
-    const response = await axios.post('/api/auth/login', { username, password })
+    const response = await api.post('/api/auth/login', { username, password })
     localStorage.setItem('token', response.data.token)
     setToken(response.data.token)
     setUser(response.data.user)
-    axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`
     return response.data
   }
 
   const register = async (username, email, password) => {
-    const response = await axios.post('/api/auth/register', { username, email, password })
+    const response = await api.post('/api/auth/register', { username, email, password })
     localStorage.setItem('token', response.data.token)
     setToken(response.data.token)
     setUser(response.data.user)
-    axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`
     return response.data
   }
 
@@ -51,7 +47,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token')
     setToken(null)
     setUser(null)
-    delete axios.defaults.headers.common['Authorization']
   }
 
   return (

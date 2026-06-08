@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import axios from 'axios'
+import api from '../utils/axios'
 import { Users, FileText, CheckCircle, Clock, Globe, TrendingUp, Calendar, Shield, GraduationCap } from 'lucide-react'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
@@ -26,7 +26,7 @@ function Statistics() {
   const fetchStatistics = async () => {
     try {
       console.log('Fetching statistics...')
-      const response = await axios.get('/api/admin/statistics')
+      const response = await api.get('/admin/statistics')
       console.log('Statistics data:', response.data)
       setStats(response.data)
       setLoading(false)

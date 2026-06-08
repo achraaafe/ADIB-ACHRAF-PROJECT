@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
 import { useNavigate } from 'react-router-dom'
+import api from '../utils/axios'
 import Statistics from './Statistics'
-import { 
-  LayoutList, 
-  History, 
-  Link as LinkIcon, 
+import {
+  LayoutList,
+  History,
+  Link as LinkIcon,
   BarChart3, 
   FileText, 
   User, 
@@ -26,8 +27,7 @@ import {
   Users,
   Plus,
   Calendar,
-  Settings,
-  MessageSquare
+  Settings
 } from 'lucide-react'
 import GlassButton from '../components/GlassButton'
 import GlassCard from '../components/GlassCard'
@@ -40,7 +40,7 @@ import { useNotification } from '../hooks/useNotification'
 import { useAuthStore } from '../store/auth.store'
 import { useUIStore } from '../store/ui.store'
 import { useDashboardStore } from '../store/dashboard.store'
-import { usePendingRequests, useAllRequests, useActiveSessions, useApproveRequest, useRejectRequest } from '../hooks/useRequests'
+import { usePendingRequests, useAllRequests, useActiveSessions, useApproveRequest, useRejectRequest, useTerminateSession } from '../hooks/useRequests'
 import { useAllClasses, useCreateClass, useDeleteClass, useUpdateClass } from '../hooks/useClasses'
 import { useAllPolicies, useCreatePolicy, useDeletePolicy, useUpdatePolicy } from '../hooks/usePolicies'
 import { useAllEnrollments, useEnrollStudent, useRemoveEnrollment } from '../hooks/useEnrollments'
@@ -48,6 +48,7 @@ import { useAllTimetables, useCreateTimetable, useDeleteTimetable } from '../hoo
 import { useAllUsers, useCreateUser, useUpdateUser, useDeleteUser } from '../hooks/useUsers'
 import { useAllActivityLogs } from '../hooks/useActivity'
 import { websocketService } from '../services/websocket.service'
+import { requestsService } from '../services/requests.service'
 import { CardSkeleton, TableSkeleton } from '../components/ui/LoadingSkeleton'
 
 function AdminDashboard() {
@@ -62,7 +63,7 @@ function AdminDashboard() {
   // Use React Query hooks for data fetching
   const { data: pendingRequests = [], isLoading: pendingLoading, refetch: refetchPending } = usePendingRequests()
   const { data: allRequests = [], isLoading: allRequestsLoading, refetch: refetchAll } = useAllRequests()
-  const { data: activeSessions = [], isLoading: sessionsLoading } = useActiveSessions()
+  const { data: activeSessions = [], isLoading: sessionsLoading, refetch: refetchSessions } = useActiveSessions()
   const { data: activityLogs = [], isLoading: logsLoading } = useAllActivityLogs()
   const { data: classes = [], isLoading: classesLoading } = useAllClasses()
   const { data: policies = [], isLoading: policiesLoading } = useAllPolicies()
@@ -73,6 +74,7 @@ function AdminDashboard() {
   // Mutations
   const approveRequest = useApproveRequest()
   const rejectRequest = useRejectRequest()
+  const terminateSession = useTerminateSession()
   const createClass = useCreateClass()
   const deleteClass = useDeleteClass()
   const updateClass = useUpdateClass()
@@ -98,6 +100,15 @@ function AdminDashboard() {
   const [timetableDialog, setTimetableDialog] = useState({ open: false, classId: null, dayOfWeek: 'Monday', startTime: '', endTime: '', policyId: '' })
   const [createUserDialog, setCreateUserDialog] = useState({ open: false, username: '', email: '', password: '', role: 'user', fullName: '' })
   const [editUserDialog, setEditUserDialog] = useState({ open: false, userId: null, username: '', email: '', role: 'user', fullName: '' })
+  const [currentTime, setCurrentTime] = useState(new Date())
+
+  // Update current time every second for live countdown
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 1000)
+    return () => clearInterval(interval)
+  }, [])
   
   // Search and filter states
   const [userSearch, setUserSearch] = useState('')
@@ -206,10 +217,14 @@ function AdminDashboard() {
   }, [refetchPending, refetchAll, showNotification])
 
   const handleApprove = async (requestId, duration) => {
+    console.log('handleApprove called:', { requestId, duration })
+    console.log('Duration type:', typeof duration)
+    console.log('Duration value:', duration)
     try {
       await approveRequest.mutateAsync({ requestId, duration })
       showNotification('success', 'Request approved')
     } catch (err) {
+      console.error('Error approving request:', err)
       showNotification('error', 'Failed to approve request')
     }
   }
@@ -480,6 +495,9 @@ function AdminDashboard() {
   }
 
   const handleCreateTimetable = async () => {
+    console.log('=== handleCreateTimetable called ===');
+    console.log('timetableDialog:', timetableDialog);
+
     if (!timetableDialog.classId) {
       showNotification('error', 'Class ID is required')
       return
@@ -501,6 +519,13 @@ function AdminDashboard() {
       return
     }
     try {
+      console.log('Creating timetable with data:', {
+        class_id: timetableDialog.classId,
+        day_of_week: timetableDialog.dayOfWeek,
+        start_time: timetableDialog.startTime,
+        end_time: timetableDialog.endTime,
+        policy_id: timetableDialog.policyId ? parseInt(timetableDialog.policyId) : null
+      });
       await createTimetable.mutateAsync({
         class_id: timetableDialog.classId,
         day_of_week: timetableDialog.dayOfWeek,
@@ -511,6 +536,7 @@ function AdminDashboard() {
       showNotification('success', 'Timetable created successfully')
       setTimetableDialog({ open: false, classId: null, dayOfWeek: 'Monday', startTime: '', endTime: '', policyId: '' })
     } catch (err) {
+      console.error('Error creating timetable:', err);
       const errorMessage = err.response?.data?.message || err.message || 'Failed to create timetable'
       showNotification('error', errorMessage)
     }
@@ -628,7 +654,10 @@ function AdminDashboard() {
     if (selectedRequests.length === 0) return
     try {
       await Promise.all(
-        selectedRequests.map(id => approveRequest.mutateAsync({ requestId: id, duration: 30 }))
+        selectedRequests.map(id => {
+          const request = pendingRequests.find(r => r.id === id)
+          return approveRequest.mutateAsync({ requestId: id, duration: request?.duration || 30 })
+        })
       )
       showNotification('success', `${selectedRequests.length} requests approved`)
       setSelectedRequests([])
@@ -677,7 +706,7 @@ function AdminDashboard() {
   }
 
   const formatTimeRemaining = (expiresAt) => {
-    const now = new Date()
+    const now = currentTime
     const expires = new Date(expiresAt)
     const diff = expires - now
     if (diff <= 0) return 'Expired'
@@ -773,8 +802,7 @@ function AdminDashboard() {
             { id: 'users', icon: User, label: 'Gestion des utilisateurs' },
             { id: 'classes', icon: Users, label: 'Gestion des classes' },
             { id: 'policies', icon: Shield, label: 'Politiques' },
-            { id: 'chat-global', icon: MessageSquare, label: 'Chat global', action: () => navigate('/chat/global') },
-            { id: 'chat-teachers', icon: MessageSquare, label: 'Chat enseignants', action: () => navigate('/chat/teachers') },
+            { id: 'profile', icon: User, label: 'Mon profil', action: () => navigate('/profile') },
           ].map((tab) => (
             <motion.button
               key={tab.id}
@@ -1215,7 +1243,16 @@ function AdminDashboard() {
                         
                         <div className="flex gap-2">
                           <GlassButton
-                            onClick={() => window.location.href = `/api/requests/redirect/${session.id}`}
+                            onClick={() => {
+                              console.log('Opening session:', session.id)
+                              console.log('Session data:', session)
+                              console.log('Website URL:', session.website_url)
+                              if (session.website_url) {
+                                window.open(session.website_url, '_blank')
+                              } else {
+                                showNotification('error', 'No website URL found')
+                              }
+                            }}
                             className="flex-1"
                             icon={Globe}
                           >
@@ -1223,9 +1260,20 @@ function AdminDashboard() {
                           </GlassButton>
                           <GlassButton
                             variant="danger"
-                            onClick={() => {
+                            onClick={async () => {
                               if (confirm('Terminate this session?')) {
-                                // Add terminate functionality if needed
+                                try {
+                                  console.log('Terminating session:', session.id)
+                                  console.log('Session data:', session)
+                                  const response = await requestsService.terminateSession(session.id)
+                                  console.log('Delete response:', response)
+                                  showNotification('success', 'Session terminated')
+                                  refetchSessions()
+                                } catch (err) {
+                                  console.error('Error terminating session:', err)
+                                  console.error('Error response:', err.response?.data)
+                                  showNotification('error', 'Failed to terminate session')
+                                }
                               }
                             }}
                             icon={Trash2}
@@ -1587,7 +1635,11 @@ function AdminDashboard() {
                               <GlassButton
                                 size="sm"
                                 variant="secondary"
-                                onClick={() => setTimetableDialog({ open: true, classId: classData.id, dayOfWeek: 'Monday', startTime: '', endTime: '', policyId: '' })}
+                                onClick={() => {
+                                  console.log('=== Add Timetable button clicked ===');
+                                  console.log('classData.id:', classData.id);
+                                  setTimetableDialog({ open: true, classId: classData.id, dayOfWeek: 'Monday', startTime: '', endTime: '', policyId: '' });
+                                }}
                               >
                                 <Calendar className="w-4 h-4 mr-1" />
                                 Add Timetable
@@ -2157,24 +2209,24 @@ function AdminDashboard() {
           </div>
         </Modal>
 
-        {/* Enroll Student Dialog */}
+        {/* Enroll Student/Teacher Dialog */}
         <Modal
           isOpen={enrollDialog.open}
           onClose={() => setEnrollDialog({ open: false, classId: null, userId: '' })}
-          title="Enroll Student in Class"
+          title="Enroll User in Class"
         >
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Select Student</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Select User</label>
               <select
                 value={enrollDialog.userId}
                 onChange={(e) => setEnrollDialog({ ...enrollDialog, userId: e.target.value })}
                 className="input-field"
               >
-                <option value="">Select a student</option>
-                {users.filter(u => u.role.toLowerCase() === 'student' || u.role.toLowerCase() === 'user').map(user => (
+                <option value="">Select a user</option>
+                {users.filter(u => u.role.toLowerCase() === 'student' || u.role.toLowerCase() === 'teacher' || u.role.toLowerCase() === 'user').map(user => (
                   <option key={user.id} value={user.id}>
-                    {user.username} (ID: {user.id}) - {user.email}
+                    {user.username} (ID: {user.id}) - {user.role} - {user.email}
                   </option>
                 ))}
               </select>
@@ -2185,7 +2237,7 @@ function AdminDashboard() {
                 className="flex-1"
                 disabled={!enrollDialog.userId || enrollStudent.isPending}
               >
-                {enrollStudent.isPending ? 'Enrolling...' : 'Enroll Student'}
+                {enrollStudent.isPending ? 'Enrolling...' : 'Enroll User'}
               </GlassButton>
               <GlassButton
                 variant="secondary"
@@ -2199,17 +2251,17 @@ function AdminDashboard() {
           </div>
         </Modal>
 
-        {/* Bulk Enroll Students Dialog */}
+        {/* Bulk Enroll Users Dialog */}
         <Modal
           isOpen={bulkEnrollDialog.open}
           onClose={() => setBulkEnrollDialog({ open: false, classId: null, selectedUsers: [] })}
-          title="Bulk Enroll Students"
+          title="Bulk Enroll Users"
         >
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Select Students</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Select Users</label>
               <div className="bg-slate-800/50 rounded-lg p-4 max-h-60 overflow-y-auto space-y-2">
-                {users.filter(u => u.role.toLowerCase() === 'student' || u.role.toLowerCase() === 'user').map(user => (
+                {users.filter(u => u.role.toLowerCase() === 'student' || u.role.toLowerCase() === 'teacher' || u.role.toLowerCase() === 'user').map(user => (
                   <div key={user.id} className="flex items-center gap-3">
                     <input
                       type="checkbox"
@@ -2224,7 +2276,7 @@ function AdminDashboard() {
                       className="mt-1"
                     />
                     <div>
-                      <p className="text-white font-medium">{user.username}</p>
+                      <p className="text-white font-medium">{user.username} ({user.role})</p>
                       <p className="text-slate-400 text-sm">{user.email}</p>
                     </div>
                   </div>
@@ -2237,7 +2289,7 @@ function AdminDashboard() {
                 className="flex-1"
                 disabled={bulkEnrollDialog.selectedUsers.length === 0 || enrollStudent.isPending}
               >
-                {enrollStudent.isPending ? 'Enrolling...' : `Enroll ${bulkEnrollDialog.selectedUsers.length} Students`}
+                {enrollStudent.isPending ? 'Enrolling...' : `Enroll ${bulkEnrollDialog.selectedUsers.length} Users`}
               </GlassButton>
               <GlassButton
                 variant="secondary"
@@ -2385,6 +2437,7 @@ function AdminDashboard() {
             </div>
           </div>
         </Modal>
+
       </main>
     </div>
   )

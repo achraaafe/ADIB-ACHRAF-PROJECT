@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
 import { useNotification } from '../hooks/useNotification'
-import { Lock, List, Link as LinkIcon, User, LogOut, Sun, Moon, Shield, Globe, Clock, CheckCircle, XCircle, AlertCircle, Send, X, ExternalLink, MessageSquare } from 'lucide-react'
+import { Lock, List, Link as LinkIcon, User, LogOut, Sun, Moon, Shield, Globe, Clock, CheckCircle, XCircle, AlertCircle, Send, X, ExternalLink, MessageSquare, Calendar } from 'lucide-react'
 import GlassButton from '../components/GlassButton'
 import GlassCard from '../components/GlassCard'
 import GlassInput from '../components/GlassInput'
@@ -12,8 +12,90 @@ import Modal from '../components/ui/Modal'
 import AnimatedBackground from '../components/animations/AnimatedBackground'
 import { useAuthStore } from '../store/auth.store'
 import { useMyRequests, useMyActiveSessions, useCreateRequest } from '../hooks/useRequests'
+import { useMyClasses } from '../hooks/useClasses'
+import { useClassTimetables } from '../hooks/useTimetables'
 import { websocketService } from '../services/websocket.service'
 import { TableSkeleton, ListSkeleton } from '../components/ui/LoadingSkeleton'
+
+function ClassCard({ classItem, selectedClass, setSelectedClass }) {
+  const { data: classTimetables = [], isLoading: timetablesLoading } = useClassTimetables(classItem.id)
+  
+  console.log('ClassCard:', { classId: classItem.id, className: classItem.name, timetables: classTimetables.length, isLoading: timetablesLoading })
+  
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      style={{
+        background: '#1d1e22',
+        border: '1px solid #32333a',
+        borderRadius: '11px',
+        padding: '16px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: '16px', fontWeight: 600, color: '#f0efed', marginBottom: '4px' }}>
+            {classItem.name}
+          </div>
+          <div style={{ fontSize: '13px', color: '#9a9894', marginBottom: '2px' }}>
+            Niveau: {classItem.grade}
+          </div>
+          {classItem.room && (
+            <div style={{ fontSize: '13px', color: '#9a9894' }}>
+              Salle: {classItem.room}
+            </div>
+          )}
+        </div>
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={() => setSelectedClass(classItem)}
+          style={{
+            padding: '10px 16px',
+            background: '#f97316',
+            color: '#fff',
+            borderRadius: '8px',
+            fontSize: '13px',
+            fontWeight: 500,
+            cursor: 'pointer',
+            border: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}
+        >
+          <Clock style={{ width: '14px', height: '14px' }} />
+          Voir emploi du temps
+        </motion.button>
+      </div>
+      {selectedClass?.id === classItem.id && (
+        <div style={{ marginTop: '12px', padding: '12px', background: '#0f0f11', borderRadius: '8px', border: '1px solid #32333a' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#f0efed', marginBottom: '8px' }}>
+            Emploi du temps:
+          </div>
+          {timetablesLoading ? (
+            <div style={{ color: '#9a9894' }}>Chargement...</div>
+          ) : classTimetables.length === 0 ? (
+            <div style={{ color: '#9a9894' }}>Aucun emploi du temps défini</div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {classTimetables.map((timetable) => (
+                <div key={timetable.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px', background: '#1d1e22', borderRadius: '6px' }}>
+                  <Badge variant="warning">{timetable.day_of_week}</Badge>
+                  <span style={{ color: '#f0efed', fontSize: '13px' }}>{timetable.start_time} - {timetable.end_time}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </motion.div>
+  )
+}
 
 function UserDashboard() {
   const user = useAuthStore((state) => state.user)
@@ -25,16 +107,74 @@ function UserDashboard() {
   const { notification, showNotification, hideNotification } = useNotification()
   const [activeTab, setActiveTab] = useState('request')
   const [commentDialog, setCommentDialog] = useState({ open: false, requestId: null, comment: '' })
+  const [selectedClass, setSelectedClass] = useState(null)
+  const [timetableDialog, setTimetableDialog] = useState({ open: false })
+  const [currentTime, setCurrentTime] = useState(new Date())
   const [formData, setFormData] = useState({
     website_url: blockedUrl,
     reason: '',
     duration: 20
   })
 
+  // Update current time every second for live countdown
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date())
+    }, 1000)
+    return () => clearInterval(interval)
+  }, [])
+
   // Use React Query hooks for data fetching
   const { data: requests = [], isLoading: requestsLoading, refetch: refetchRequests } = useMyRequests()
   const { data: sessions = [], isLoading: sessionsLoading, refetch: refetchSessions } = useMyActiveSessions()
+  const { data: classes = [], isLoading: classesLoading, refetch: refetchClasses } = useMyClasses()
   const createRequest = useCreateRequest()
+
+  // Track notified sessions to avoid duplicate notifications
+  const [notifiedSessions, setNotifiedSessions] = useState(new Set())
+
+  // Check for sessions about to expire (5 minutes or less)
+  useEffect(() => {
+    if (!sessions || sessions.length === 0) return
+
+    const now = new Date()
+    const fiveMinutesInMs = 5 * 60 * 1000
+
+    sessions.forEach(session => {
+      const expiresAt = new Date(session.expires_at)
+      const timeRemaining = expiresAt - now
+
+      // Check if session has 5 minutes or less remaining and hasn't been notified yet
+      if (timeRemaining <= fiveMinutesInMs && timeRemaining > 0 && !notifiedSessions.has(session.id)) {
+        // Play notification sound using Web Audio API (longer sound)
+        try {
+          const audioContext = new (window.AudioContext || window.webkitAudioContext)()
+          const oscillator = audioContext.createOscillator()
+          const gainNode = audioContext.createGain()
+
+          oscillator.connect(gainNode)
+          gainNode.connect(audioContext.destination)
+
+          oscillator.frequency.value = 800
+          oscillator.type = 'sine'
+
+          gainNode.gain.setValueAtTime(0.3, audioContext.currentTime)
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 2)
+
+          oscillator.start(audioContext.currentTime)
+          oscillator.stop(audioContext.currentTime + 2)
+        } catch (err) {
+          console.error('Error playing notification sound:', err)
+        }
+
+        // Show notification
+        showNotification('warning', `Votre session pour ${session.website_url} expire dans 5 minutes!`)
+
+        // Mark this session as notified
+        setNotifiedSessions(prev => new Set([...prev, session.id]))
+      }
+    })
+  }, [sessions, notifiedSessions, showNotification])
 
   useEffect(() => {
     if (user) {
@@ -95,6 +235,7 @@ function UserDashboard() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     console.log('📨 Submitting request:', formData)
+    console.log('📨 Duration:', formData.duration)
     try {
       await createRequest.mutateAsync(formData)
       console.log('✅ Request submitted successfully')
@@ -127,7 +268,7 @@ function UserDashboard() {
   }
 
   const formatTimeRemaining = (expiresAt) => {
-    const now = new Date()
+    const now = currentTime
     const expires = new Date(expiresAt)
     const diff = expires - now
     if (diff <= 0) return 'Expired'
@@ -233,7 +374,7 @@ function UserDashboard() {
             { id: 'request', icon: Lock, label: 'Demander l\'accès' },
             { id: 'requests', icon: List, label: 'Mes demandes' },
             { id: 'sessions', icon: LinkIcon, label: 'Sessions actives' },
-            { id: 'chat', icon: MessageSquare, label: 'Chat global', action: () => navigate('/chat/global') },
+            { id: 'classes', icon: Calendar, label: 'Mes classes' },
             { id: 'profile', icon: User, label: 'Profil', action: () => navigate('/profile') },
           ].map((tab) => (
             <motion.button
@@ -328,11 +469,15 @@ function UserDashboard() {
                         type="number"
                         className="saas-input"
                         value={formData.duration}
-                        onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
+                        onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) || 1 })}
                         min="1"
                         max="120"
                         required
+                        placeholder="Ex: 5"
                       />
+                      <div style={{ fontSize: '11px', color: '#55534f', marginTop: '4px' }}>
+                        Choisissez la durée d'accès souhaitée (1-120 minutes)
+                      </div>
                     </div>
 
                     <div className="saas-btn-row">
@@ -429,6 +574,57 @@ function UserDashboard() {
                           <Badge variant={getStatusBadgeVariant(request.status)}>
                             {request.status}
                           </Badge>
+                        </motion.div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* My Classes */}
+        <AnimatePresence mode="wait">
+          {activeTab === 'classes' && (
+            <motion.div
+              key="classes"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+                <div className="saas-form-card-head">
+                  <div className="saas-head-icon">
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="saas-head-eyebrow">Classes</div>
+                    <div className="saas-head-title">Mes classes</div>
+                  </div>
+                </div>
+
+                <div className="saas-form-body">
+                  {classesLoading ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      Chargement...
+                    </div>
+                  ) : classes.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+                      <Calendar style={{ width: '64px', height: '64px', margin: '0 auto 16px', opacity: 0.5 }} />
+                      <p>Aucune classe assignée</p>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {classes.map((classItem, index) => (
+                        <motion.div key={classItem.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.1 }}>
+                          <ClassCard classItem={classItem} selectedClass={selectedClass} setSelectedClass={setSelectedClass} />
                         </motion.div>
                       ))}
                     </div>
@@ -536,16 +732,20 @@ function UserDashboard() {
                                 Ouvrir le site
                               </motion.a>
                             )}
-                          </motion.div>
-                        )
-                      })}
-                    </div>
-                  )}
+                      </motion.div>
+                    )
+                  })}
                 </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              )}
+            </div>
+          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Messaging Tab */}
+      <AnimatePresence mode="wait">
+      </AnimatePresence>
 
         {/* Comment Dialog */}
         <Modal

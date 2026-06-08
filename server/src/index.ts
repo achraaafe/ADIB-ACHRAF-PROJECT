@@ -11,10 +11,12 @@ import morgan from 'morgan';
 import { createServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import dotenv from 'dotenv';
+import path from 'path';
 import { connectDatabase } from './database/connection';
 import { connectRedis } from './cache/redis';
 import { initializeSocket } from './websocket/socket';
 import { errorHandler } from './middleware/errorHandler';
+import { errorMonitor, getErrorLogs } from './middleware/errorMonitor';
 import { rateLimiter } from './middleware/rateLimiter';
 import { requestLogger } from './middleware/requestLogger';
 import { metricsMiddleware } from './middleware/metrics';
@@ -32,6 +34,9 @@ import analyticsRoutes from './routes/analytics';
 import auditRoutes from './routes/audit';
 import webhookRoutes from './routes/webhooks';
 import chatRoutes from './routes/chat';
+
+// Import admin routes from JavaScript for compatibility
+const adminRoutes = require('../routes/admin');
 
 // Load environment variables
 dotenv.config();
@@ -110,10 +115,24 @@ app.use('/api/audit', auditRoutes);
 app.use('/api/webhooks', webhookRoutes);
 app.use('/api/chat', chatRoutes);
 
+// Serve uploaded files
+app.use('/uploads', express.static(path.join(__dirname, '../../uploads')));
+
 // Admin routes (alias for frontend compatibility)
+app.use('/api/admin', adminRoutes);
 app.use('/api/admin/requests', requestRoutes);
 app.use('/api/admin/sessions', sessionRoutes);
 app.use('/api/admin/users', userRoutes);
+
+// Error monitoring endpoint (must be before 404 handler)
+app.get('/api/monitor/errors', (_req, res) => {
+  const errorLogs = getErrorLogs();
+  res.json({
+    totalErrors: errorLogs.length,
+    recentErrors: errorLogs.slice(-10),
+    allErrors: errorLogs
+  });
+});
 
 // 404 handler
 app.use((req, res) => {
@@ -125,7 +144,18 @@ app.use((req, res) => {
 });
 
 // Error handling middleware (must be last)
+app.use(errorMonitor);
 app.use(errorHandler);
+
+// Error monitoring endpoint
+app.get('/api/monitor/errors', (_req, res) => {
+  const errorLogs = getErrorLogs();
+  res.json({
+    totalErrors: errorLogs.length,
+    recentErrors: errorLogs.slice(-10),
+    allErrors: errorLogs
+  });
+});
 
 // Initialize services
 async function initializeServices() {

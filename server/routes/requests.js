@@ -26,6 +26,10 @@ const authenticateToken = (req, res, next) => {
 router.post('/', authenticateToken, (req, res) => {
   const { website_url, reason, duration } = req.body;
 
+  console.log('=== Create request called ===');
+  console.log('Request body:', { website_url, reason, duration });
+  console.log('User ID:', req.user.id);
+
   if (!website_url || !reason || !duration) {
     return res.status(400).json({ message: 'All fields are required' });
   }
@@ -39,6 +43,8 @@ router.post('/', authenticateToken, (req, res) => {
       status: 'pending',
       created_at: new Date().toISOString()
     });
+
+    console.log('Request created:', { id: request.id, duration: request.duration });
 
     // Log activity
     db.activityLogs.insert({
@@ -101,10 +107,11 @@ router.get('/my', authenticateToken, (req, res) => {
   }
 });
 
-// Get pending requests (admin only)
+// Get pending requests (admin and teacher only)
 router.get('/pending', authenticateToken, (req, res) => {
-  if (req.user.role.toLowerCase() !== 'admin') {
-    return res.status(403).json({ message: 'Admin access required' });
+  const userRole = req.user.role.toLowerCase();
+  if (userRole !== 'admin' && userRole !== 'teacher') {
+    return res.status(403).json({ message: 'Admin or teacher access required' });
   }
   
   try {
@@ -208,13 +215,20 @@ router.get('/redirect/:sessionId', authenticateToken, (req, res) => {
   try {
     const sessionId = parseInt(req.params.sessionId);
     const now = new Date().toISOString();
-    
-    const session = db.sessions.find(s => s.id === sessionId && s.user_id === req.user.id && s.expires_at > now);
-    
+
+    // Allow admins to access any session, users only their own
+    const isAdmin = req.user.role.toLowerCase() === 'admin';
+    const session = db.sessions.find(s => s.id === sessionId && s.expires_at > now);
+
     if (!session) {
-      return res.status(403).json({ message: 'Session not found or expired' });
+      return res.status(404).json({ message: 'Session not found or expired' });
     }
-    
+
+    // Check permissions: admin can access any session, users only their own
+    if (!isAdmin && session.user_id !== req.user.id) {
+      return res.status(403).json({ message: 'Access denied' });
+    }
+
     // Return the URL for client-side opening
     res.json({ url: session.website_url });
   } catch (err) {

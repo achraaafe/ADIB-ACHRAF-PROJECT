@@ -1,9 +1,9 @@
-import api from './auth.service'
+import api from '../utils/axios'
 
 export const requestsService = {
   // Get pending requests
   getPendingRequests: async () => {
-    const response = await api.get('/requests/pending')
+    const response = await api.get('/admin/requests')
     return response.data
   },
 
@@ -37,9 +37,9 @@ export const requestsService = {
     return response.data
   },
 
-  // Get active sessions
+  // Get active sessions (admin only - all sessions)
   getActiveSessions: async () => {
-    const response = await api.get('/requests/sessions')
+    const response = await api.get('/admin/sessions')
     return response.data
   },
 

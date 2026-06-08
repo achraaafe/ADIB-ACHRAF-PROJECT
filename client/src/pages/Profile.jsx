@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { User, Mail, Calendar, Shield, Edit, Save, X, Check } from 'lucide-react'
+import { User, Mail, Calendar, Shield, Edit, Save, X, Check, ArrowLeft } from 'lucide-react'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import Input from '../components/ui/Input'
@@ -12,6 +13,7 @@ import { useCurrentUser, useUpdateProfile } from '../hooks/useAuth'
 import { CardSkeleton } from '../components/ui/LoadingSkeleton'
 
 function Profile() {
+  const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const { notification, showNotification, hideNotification } = useNotification()
   const [editing, setEditing] = useState(false)
@@ -20,11 +22,15 @@ function Profile() {
     email: ''
   })
 
+  console.log('Profile.jsx: Current user from auth store:', user)
+  console.log('Profile.jsx: isAuthenticated:', useAuthStore.getState().isAuthenticated)
+
   // Use React Query hooks for data fetching
   const { data: profile, isLoading, refetch } = useCurrentUser()
   const updateProfile = useUpdateProfile()
 
   useEffect(() => {
+    console.log('Profile.jsx: Profile data changed:', profile)
     if (profile) {
       setFormData({
         full_name: profile.full_name || '',
@@ -59,6 +65,21 @@ function Profile() {
     )
   }
 
+  if (!profile) {
+    console.log('Profile.jsx: No profile data found');
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
+        <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+          <div className="saas-form-body">
+            <div style={{ textAlign: 'center', padding: '40px', color: '#9a9894' }}>
+              Profil non trouvé
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: '#0e0f11', fontFamily: '"Outfit", sans-serif' }}>
       <motion.div
@@ -68,6 +89,33 @@ function Profile() {
       >
         <div className="saas-content-inner" style={{ gridTemplateColumns: '1fr', maxWidth: '600px' }}>
         <div className="saas-form-card" style={{ animation: 'none', opacity: 1, transform: 'none' }}>
+          {/* Back Button */}
+          <motion.button
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            onClick={() => navigate(-1)}
+            style={{
+              padding: '8px 16px',
+              background: '#1d1e22',
+              border: '1px solid #32333a',
+              borderRadius: '8px',
+              color: '#9a9894',
+              fontSize: '13px',
+              fontWeight: 500,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              marginBottom: '16px',
+              transition: 'all 0.18s'
+            }}
+            whileHover={{ scale: 1.02, background: '#25262a' }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <ArrowLeft style={{ width: '14px', height: '14px' }} />
+            Retour
+          </motion.button>
+
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}

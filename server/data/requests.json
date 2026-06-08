@@ -7,7 +7,8 @@
     "status": "approved",
     "id": 1,
     "created_at": "2026-05-15T22:59:56.344Z",
-    "expires_at": "2026-05-15T23:22:09.749Z"
+    "expires_at": "2026-06-05T18:11:53.418Z",
+    "updated_at": "2026-06-05T17:41:53.419Z"
   },
   {
     "user_id": 1,
@@ -16,7 +17,8 @@
     "duration": 120,
     "status": "rejected",
     "id": 2,
-    "created_at": "2026-05-15T23:01:43.791Z"
+    "created_at": "2026-05-15T23:01:43.791Z",
+    "updated_at": "2026-06-05T15:52:24.469Z"
   },
   {
     "user_id": 2,
@@ -26,7 +28,8 @@
     "status": "approved",
     "id": 3,
     "created_at": "2026-05-15T23:03:09.269Z",
-    "expires_at": "2026-05-16T01:04:50.754Z"
+    "expires_at": "2026-06-05T16:22:25.271Z",
+    "updated_at": "2026-06-05T15:52:25.272Z"
   },
   {
     "user_id": 2,
@@ -509,5 +512,266 @@
     "created_at": "2026-05-25T01:43:15.536Z",
     "id": 49,
     "updated_at": "2026-05-25T01:43:21.144Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "reger",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-06-05T21:33:46.357Z",
+    "id": 50,
+    "expires_at": "2026-06-05T22:03:49.820Z",
+    "updated_at": "2026-06-05T21:33:59.477Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "EAGAEG",
+    "duration": 20,
+    "status": "approved",
+    "created_at": "2026-06-05T22:11:19.723Z",
+    "id": 51,
+    "expires_at": "2026-06-05T22:31:35.865Z",
+    "updated_at": "2026-06-05T22:11:35.867Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://chatgpt.com/",
+    "reason": "vadvadv",
+    "duration": 20,
+    "status": "approved",
+    "created_at": "2026-06-06T15:33:22.063Z",
+    "id": 52,
+    "expires_at": "2026-06-06T16:03:28.514Z",
+    "updated_at": "2026-06-06T15:33:28.516Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://gemini.google.com/?hl=fr",
+    "reason": "tehetqhtqe",
+    "duration": 20,
+    "status": "approved",
+    "created_at": "2026-06-06T16:07:29.937Z",
+    "id": 53,
+    "expires_at": "2026-06-06T16:37:48.224Z",
+    "updated_at": "2026-06-06T16:07:48.226Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://chatgpt.com/",
+    "reason": "wrgwrgs",
+    "duration": 20,
+    "status": "rejected",
+    "created_at": "2026-06-07T22:10:35.726Z",
+    "id": 54,
+    "expires_at": "2026-06-07T22:30:44.183Z",
+    "updated_at": "2026-06-07T22:10:50.657Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://claude.ai/chat/2515c6ad-ed66-4f07-bac5-f53ba4ff0c44",
+    "reason": "evbebebebg",
+    "duration": 30,
+    "status": "approved",
+    "created_at": "2026-06-07T22:13:50.710Z",
+    "id": 55,
+    "expires_at": "2026-06-07T22:44:07.669Z",
+    "updated_at": "2026-06-07T22:14:07.671Z"
+  },
+  {
+    "user_id": 2,
+    "website_url": "https://chatgpt.com/",
+    "reason": "tehethte",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-07T22:33:33.271Z",
+    "id": 56,
+    "expires_at": "2026-06-07T23:03:37.784Z",
+    "updated_at": "2026-06-07T22:33:37.785Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "rtgsrg",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-07T22:45:07.288Z",
+    "id": 57,
+    "expires_at": "2026-06-07T23:15:11.132Z",
+    "updated_at": "2026-06-07T22:45:11.133Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "thntehnter",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-07T23:20:14.085Z",
+    "id": 58,
+    "expires_at": "2026-06-07T23:50:18.393Z",
+    "updated_at": "2026-06-07T23:20:18.395Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "srgsrg",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-07T23:26:04.370Z",
+    "id": 59,
+    "expires_at": "2026-06-07T23:56:08.440Z",
+    "updated_at": "2026-06-07T23:26:08.441Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "Sessions actives",
+    "reason": "rgrg",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-07T23:41:54.915Z",
+    "id": 60,
+    "expires_at": "2026-06-08T00:11:57.706Z",
+    "updated_at": "2026-06-07T23:41:57.708Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "thdtahat",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T00:00:20.174Z",
+    "id": 61,
+    "expires_at": "2026-06-08T00:06:40.501Z",
+    "updated_at": "2026-06-08T00:00:40.503Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "gEGe",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T00:33:00.591Z",
+    "id": 62,
+    "expires_at": "2026-06-08T01:03:04.335Z",
+    "updated_at": "2026-06-08T00:33:04.335Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "srbgr",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T01:00:48.405Z",
+    "id": 63,
+    "expires_at": "2026-06-08T01:30:51.163Z",
+    "updated_at": "2026-06-08T01:00:51.164Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "svvsssssssssss",
+    "duration": 6,
+    "status": "rejected",
+    "created_at": "2026-06-08T01:16:26.990Z",
+    "id": 64,
+    "updated_at": "2026-06-08T01:17:12.550Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "tbvbvtb",
+    "duration": 1,
+    "status": "rejected",
+    "created_at": "2026-06-08T01:16:52.153Z",
+    "id": 65,
+    "updated_at": "2026-06-08T01:17:11.735Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "tvvvvvvvvvvvv",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T01:17:32.549Z",
+    "id": 66,
+    "expires_at": "2026-06-08T01:47:36.118Z",
+    "updated_at": "2026-06-08T01:17:36.119Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "evvvv",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T01:28:16.594Z",
+    "id": 67,
+    "expires_at": "2026-06-08T01:58:20.558Z",
+    "updated_at": "2026-06-08T01:28:20.559Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "rgegreg",
+    "duration": 12,
+    "status": "rejected",
+    "created_at": "2026-06-08T01:28:49.698Z",
+    "id": 68,
+    "updated_at": "2026-06-08T01:32:47.792Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "sgrrrrrrr",
+    "duration": 12,
+    "status": "approved",
+    "created_at": "2026-06-08T01:31:38.471Z",
+    "id": 69,
+    "expires_at": "2026-06-08T02:02:46.967Z",
+    "updated_at": "2026-06-08T01:32:46.969Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "wrvbg",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T01:38:28.727Z",
+    "id": 70,
+    "expires_at": "2026-06-08T02:08:33.286Z",
+    "updated_at": "2026-06-08T01:38:33.287Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "fvvvv",
+    "duration": 4,
+    "status": "approved",
+    "created_at": "2026-06-08T01:42:34.595Z",
+    "id": 71,
+    "expires_at": "2026-06-08T02:12:37.033Z",
+    "updated_at": "2026-06-08T01:42:37.033Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "vewav",
+    "duration": 3,
+    "status": "approved",
+    "created_at": "2026-06-08T01:45:32.377Z",
+    "id": 72,
+    "expires_at": "2026-06-08T01:48:35.752Z",
+    "updated_at": "2026-06-08T01:45:35.753Z"
+  },
+  {
+    "user_id": 1,
+    "website_url": "https://chatgpt.com/",
+    "reason": "trvtrv",
+    "duration": 6,
+    "status": "approved",
+    "created_at": "2026-06-08T15:17:43.749Z",
+    "id": 73,
+    "expires_at": "2026-06-08T15:23:48.454Z",
+    "updated_at": "2026-06-08T15:17:48.455Z"
   }
 ]
